@@ -965,8 +965,43 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
 <script>
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typewriter = document.querySelector('[data-typewriter]');
 
-  // The signature finishes first. Then the homepage portrait drops into its ID-card position.
+  // The handwritten name belongs to the loading overlay. The home headline types only after it exits.
+  const startHeroTypewriter = () => {
+    if (!typewriter || reduced) return;
+    const lead = typewriter.querySelector('[data-typewriter-lead]');
+    const word = typewriter.querySelector('[data-typewriter-word]');
+    if (!lead || !word) return;
+    const runs = [
+      { node: lead, text: lead.textContent },
+      { node: word, text: word.textContent }
+    ];
+    runs.forEach(run => { run.node.textContent = ''; });
+    typewriter.classList.add('is-typing');
+    let part = 0;
+    let index = 0;
+    const typeStep = () => {
+      if (part >= runs.length) {
+        typewriter.classList.remove('is-typing');
+        typewriter.classList.add('has-typed');
+        return;
+      }
+      const run = runs[part];
+      if (index < run.text.length) {
+        run.node.textContent += run.text.charAt(index);
+        index += 1;
+        window.setTimeout(typeStep, part === 0 ? 38 : 55);
+      } else {
+        part += 1;
+        index = 0;
+        window.setTimeout(typeStep, 100);
+      }
+    };
+    typeStep();
+  };
+
+  // The signature is shown only in the loading overlay, not in the homepage hero.
   const nameLoader = document.getElementById('name-loader');
   if (nameLoader) {
     document.body.classList.add('name-intro');
@@ -980,9 +1015,12 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
         nameLoader.remove();
         document.body.classList.remove('name-intro', 'is-revealed');
         document.body.style.overflow = '';
+        startHeroTypewriter();
       }, reduced ? 80 : 480);
     };
     window.setTimeout(finishIntro, reduced ? 180 : 6100);
+  } else {
+    startHeroTypewriter();
   }
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -5366,5 +5404,13 @@ body:has(.note-page) footer{
 }
 </style>
 
+<style id="earth616-home-typewriter">
+/* The Shanika signature stays on the loading screen; the tagline gets its own typewriter reveal. */
+.hero-typewriter{position:relative;min-height:2.55em}
+.hero-typewriter .typewriter-caret{display:inline-block;width:.075em;height:.82em;margin-left:.09em;vertical-align:-.035em;background:#ed2948;box-shadow:0 0 10px rgba(237,41,72,.55);animation:earth616-caret-blink .78s steps(1,end) infinite}
+.hero-typewriter.has-typed .typewriter-caret{opacity:.92}
+@keyframes earth616-caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-typewriter .typewriter-caret{display:none!important;animation:none!important}}
+</style>
 </body>
 </html>
