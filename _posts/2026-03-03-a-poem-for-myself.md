@@ -3,6 +3,8 @@ layout: default
 title: "A poem for the person I'm becoming"
 date: "2026-03-03 00:00:00 +0530"
 excerpt: "On my birthday, I wrote a poem to myself. No audience, no deadline, just a small note from me to me."
+image: "/assets/posts/2026-03-03-a-poem-for-myself.svg"
+image_alt: "Illustrated handwritten letter, fountain pen and birthday candles with a soft comic-book glow"
 ---
 
 It's my birthday.
