@@ -3,6 +3,8 @@ layout: default
 title: "Byteathon: our first hackathon, done!"
 date: "2026-06-20 00:00:00 +0530"
 excerpt: "The first-ever Byteathon by Byte Tree.in went online, brought ideas together, and ended with winners."
+image: "/assets/posts/2026-06-20-byteathon-first-online-hackathon.svg"
+image_alt: "Comic-style laptop with coding symbols and a winner trophy for Byteathon"
 ---
 
 Somewhere between *we should conduct a hackathon* and *we actually did it*, Byteathon happened.
