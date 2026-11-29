@@ -3,6 +3,8 @@ layout: default
 title: "Finished reading Who Moved My Cheese?"
 date: "2026-02-28 00:00:00 +0530"
 excerpt: "Closed Spencer Johnson's Who Moved My Cheese? and kept one thought: change does not wait for us to feel ready."
+image: "/assets/posts/2026-02-28-finished-who-moved-my-cheese.svg"
+image_alt: "Stylized maze with a golden cheese wedge at its center, inspired by a reading note"
 ---
 
 Finished reading **_Who Moved My Cheese?_ by Spencer Johnson**.
