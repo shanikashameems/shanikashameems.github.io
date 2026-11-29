@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    try {
+      if (window.sessionStorage.getItem('earth616-name-loader-seen') === '1') {
+        document.documentElement.classList.add('skip-name-loader');
+      }
+    } catch (error) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d1b">
   <meta name="description" content="{{ site.description | escape }}">
@@ -907,6 +914,34 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
 @media(prefers-reduced-motion:reduce){.web-shooter{animation:none!important}}
 
 </style>
+<style id="earth616-session-loader-and-hero-copy-motion">
+/* Keep the handwritten SHANIKA intro for the first visit in a tab only. */
+html.skip-name-loader .name-loader{display:none!important}
+
+/* Once the headline finishes, the supporting homepage copy arrives in a soft stagger. */
+.hero-copy-reveal{opacity:0;animation:earth616-copy-rise .78s cubic-bezier(.18,.72,.2,1) both}
+.journal-hero .eyebrow.hero-copy-reveal{animation-delay:0s}
+.journal-hero .hero-lede.hero-copy-reveal{animation-delay:.12s}
+.journal-hero .hero-meta.hero-copy-reveal{animation-delay:.27s}
+.journal-hero .hero-copy .handwritten.hero-copy-reveal{animation:earth616-note-arrive .9s cubic-bezier(.18,.72,.2,1) .42s both}
+.journal-hero .hero-meta.hero-copy-reveal:before{transform-origin:left center;animation:earth616-rule-draw .65s cubic-bezier(.18,.72,.2,1) .38s both}
+@keyframes earth616-copy-rise{
+  0%{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}
+  72%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes earth616-note-arrive{
+  0%{opacity:0;transform:translate3d(-14px,17px,0) rotate(-7deg) scale(.96);filter:blur(4px)}
+  70%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(-4deg) scale(1);filter:blur(0)}
+}
+@keyframes earth616-rule-draw{from{transform:scaleX(0);opacity:.3}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy-reveal{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
+  .journal-hero .hero-meta.hero-copy-reveal:before{animation:none!important;transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="spider-atmosphere" aria-hidden="true"><div class="spider-city"><i style="height:48%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:91%"></i><i style="height:65%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:54%"></i><i style="height:72%"></i><i style="height:43%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:78%"></i></div></div>
@@ -967,9 +1002,17 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const typewriter = document.querySelector('[data-typewriter]');
 
+  const revealHeroSupportingCopy = () => {
+    document.querySelectorAll('.journal-hero .eyebrow, .journal-hero .hero-lede, .journal-hero .hero-meta, .journal-hero .hero-copy .handwritten')
+      .forEach((element) => element.classList.add('hero-copy-reveal'));
+  };
+
   // The handwritten name belongs to the loading overlay. The home headline types only after it exits.
   const startHeroTypewriter = () => {
-    if (!typewriter || reduced) return;
+    if (!typewriter || reduced) {
+      revealHeroSupportingCopy();
+      return;
+    }
     const lead = typewriter.querySelector('[data-typewriter-lead]');
     const word = typewriter.querySelector('[data-typewriter-word]');
     if (!lead || !word) return;
@@ -985,6 +1028,7 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
       if (part >= runs.length) {
         typewriter.classList.remove('is-typing');
         typewriter.classList.add('has-typed');
+        revealHeroSupportingCopy();
         return;
       }
       const run = runs[part];
@@ -1001,9 +1045,11 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
     typeStep();
   };
 
-  // The signature is shown only in the loading overlay, not in the homepage hero.
+  // Show the signature loader once per tab session. Missions can be revisited without replaying it.
   const nameLoader = document.getElementById('name-loader');
-  if (nameLoader) {
+  const skipNameLoader = document.documentElement.classList.contains('skip-name-loader');
+  if (nameLoader && !skipNameLoader) {
+    try { window.sessionStorage.setItem('earth616-name-loader-seen', '1'); } catch (error) {}
     document.body.classList.add('name-intro');
     let finished = false;
     const finishIntro = () => {
@@ -1020,6 +1066,7 @@ a,button,input,textarea,select,[role="button"],.web-shooter,.city-map-toggle{cur
     };
     window.setTimeout(finishIntro, reduced ? 180 : 6100);
   } else {
+    if (nameLoader) nameLoader.remove();
     startHeroTypewriter();
   }
 
