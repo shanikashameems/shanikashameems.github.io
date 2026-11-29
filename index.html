@@ -13,7 +13,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -45,7 +45,6 @@
       <a href="#posts" data-view-link="posts" aria-current="page">Posts</a>
       <a href="#note" data-view-link="note">Note</a>
       <a href="#books" data-view-link="books">Books</a>
-      <a href="#connect" data-view-link="connect">Connect</a>
       <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
     </nav>
     <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -56,7 +55,17 @@
   <main id="view-stage">
     <section class="view view-posts is-active" id="posts" data-view="posts" aria-labelledby="posts-title">
       <div class="page-shell">
-        <div class="posts-hero">
+        <div class="posts-hero" id="posts-hero">
+          <div class="hero-3d-scene" id="hero-3d-scene" aria-hidden="true">
+            <svg viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet">
+              <defs><linearGradient id="mesh-stroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39FF14" stop-opacity=".65"/><stop offset=".55" stop-color="#00FF41" stop-opacity=".13"/><stop offset="1" stop-color="#00FF41" stop-opacity=".48"/></linearGradient><radialGradient id="mesh-core"><stop offset="0" stop-color="#39FF14" stop-opacity=".45"/><stop offset="1" stop-color="#00FF41" stop-opacity="0"/></radialGradient></defs>
+              <g class="mesh-wire"><path d="M58 86L202 34L322 104L478 48L690 137M26 250L174 180L322 104L420 230L620 190L690 137M26 250L112 424L278 370L420 230L558 402L716 328M112 424L202 34M174 180L478 48M174 180L278 370M322 104L558 402M420 230L690 137M420 230L716 328M278 370L620 190M58 86L26 250M478 48L620 190M558 402L716 328"/><path d="M58 86L322 104L620 190L558 402L278 370L26 250Z" class="mesh-loop"/><path d="M174 180L420 230L558 402M202 34L420 230L716 328M26 250L322 104L478 48" class="mesh-loop"/></g>
+              <g class="mesh-shards"><path d="M202 34L322 104L174 180Z"/><path d="M420 230L620 190L558 402Z"/><path d="M26 250L174 180L112 424Z"/><path d="M478 48L690 137L620 190Z"/></g>
+              <g class="mesh-points"><circle cx="58" cy="86" r="4"/><circle cx="202" cy="34" r="3"/><circle cx="322" cy="104" r="5"/><circle cx="478" cy="48" r="3"/><circle cx="690" cy="137" r="4"/><circle cx="26" cy="250" r="3"/><circle cx="174" cy="180" r="4"/><circle cx="420" cy="230" r="5"/><circle cx="620" cy="190" r="3"/><circle cx="112" cy="424" r="3"/><circle cx="278" cy="370" r="4"/><circle cx="558" cy="402" r="5"/><circle cx="716" cy="328" r="3"/></g>
+              <circle class="mesh-glow" cx="420" cy="230" r="156"/>
+            </svg>
+            <span class="hero-shard hero-shard-a"></span><span class="hero-shard hero-shard-b"></span><span class="hero-shard hero-shard-c"></span>
+          </div>
           <div class="hero-copy">
             <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> PERSONAL JOURNAL <i>/</i> EST. 2025</p>
             <h1 class="hero-title" id="posts-title"><span class="hero-line"><span>Shanika</span></span><span class="hero-line hero-line-muted"><span>Shameem S<span class="hero-period">.</span></span></span></h1>
@@ -120,35 +129,22 @@
         <div class="view-intro books-intro">
           <p class="eyebrow"><span class="status-dot"></span> 03 <i>/</i> THE READING SHELF</p>
           <h1 id="books-title">Stories that <span>stay.</span></h1>
-          <p>A tactile record of books picked up, finished, and carried into everyday life. Choose a cover to open its reading note.</p>
-          <div class="view-meta"><span id="book-count">00 TITLES INDEXED</span><span>THE READING SHELF</span></div>
+          <p>A tactile record of books picked up, finished, and carried into everyday life. Move through the shelf and open a cover to read the note.</p>
+          <div class="view-meta"><span id="book-count">00 TITLES INDEXED</span><span>DRAG · SWIPE · SCROLL · ARROWS</span></div>
         </div>
-        <div class="books-toolbar"><p class="archive-count" id="books-meta-count"></p><span class="books-hint">SELECT A BOOK TO OPEN ITS NOTE <b aria-hidden="true">↗</b></span></div>
-        <div class="book-grid" id="book-grid" aria-label="Bookshelf"></div>
+        <div class="book-carousel" id="book-carousel" tabindex="0" aria-label="Horizontal three-dimensional book carousel. Use left and right arrows to browse.">
+          <button class="carousel-control carousel-prev magnetic" id="book-prev" type="button" aria-label="Previous book">‹</button>
+          <div class="book-stage" id="book-stage">
+            <div class="book-track" id="book-track"></div>
+          </div>
+          <button class="carousel-control carousel-next magnetic" id="book-next" type="button" aria-label="Next book">›</button>
+        </div>
+        <div class="carousel-caption"><span id="book-active-index">01 / 23</span><span class="carousel-line"><i id="carousel-progress"></i></span><span id="book-active-title">SELECT A BOOK</span></div>
+        <p class="book-interaction-hint">TOUCH OR CLICK ANY COVER TO OPEN ITS READING NOTE</p>
       </div>
     </section>
 
-    <section class="view view-connect" id="connect" data-view="connect" aria-labelledby="connect-title" hidden>
-      <div class="page-shell connect-page">
-        <div class="view-intro">
-          <p class="eyebrow"><span class="status-dot"></span> 04 <i>/</i> OPEN CHANNEL</p>
-          <h1 id="connect-title">Find me <span>out there.</span></h1>
-          <p>For collaborations, interesting ideas, thoughtful conversations, or a simple hello. My little corners of the internet are right here.</p>
-        </div>
-        <div class="connect-layout">
-          <section class="social-panel" aria-label="Social profiles">
-            <div class="panel-heading"><span>AROUND THE INTERNET</span><span class="contact-live"><i></i> OPEN CHANNELS</span></div>
-            <div class="social-grid">
-              <a class="social-card" href="https://instagram.com/shanikashameem" target="_blank" rel="noopener noreferrer"><span class="social-card-top"><span>01 / SOCIAL</span><b aria-hidden="true">↗</b></span><span class="social-name">Instagram</span><span class="social-handle">@shanikashameem</span></a>
-              <a class="social-card" href="https://www.linkedin.com/in/shanikashameem" target="_blank" rel="noopener noreferrer"><span class="social-card-top"><span>02 / PROFESSIONAL</span><b aria-hidden="true">↗</b></span><span class="social-name">LinkedIn</span><span class="social-handle">/in/shanikashameem</span></a>
-              <a class="social-card" href="https://github.com/shanikashameems" target="_blank" rel="noopener noreferrer"><span class="social-card-top"><span>03 / CODE</span><b aria-hidden="true">↗</b></span><span class="social-name">GitHub</span><span class="social-handle">@shanikashameems</span></a>
-              <a class="social-card" href="https://shanikashameems.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="social-card-top"><span>04 / PORTFOLIO</span><b aria-hidden="true">↗</b></span><span class="social-name">Portfolio</span><span class="social-handle">shanikashameems.vercel.app</span></a>
-            </div>
-            <div class="email-copy-row">
-              <div><span class="email-kicker">DIRECT EMAIL</span><a href="mailto:shanikashameem7@gmail.com">shanikashameem7@gmail.com</a></div>
-              <button class="copy-email" id="copy-email" type="button"><span id="copy-email-label">Copy email</span><span class="copy-confirmation" id="copy-confirmation" role="status">COPIED!</span></button>
-            </div>
-          </section>
+
           <section class="mail-panel">
             <div class="panel-heading"><span>WRITE A DIRECT MESSAGE</span><span>MAIL / 01</span></div>
             <p class="mail-panel-intro">Leave a note below and your email app will open with the message ready to send.</p>

@@ -34,16 +34,21 @@
   const readerDialog = $("#reader-dialog");
   const readerScroll = $("#reader-scroll");
   const bookDialog = $("#book-dialog");
+  const bookTrack = $("#book-track");
+  const bookStage = $("#book-stage");
+  const carousel = $("#book-carousel");
   let activeView = "posts";
   let activeFilter = "all";
   let searchQuery = "";
   let transitionToken = 0;
   let previousBookTrigger = null;
+  let activeBookIndex = 0;
+  let dragState = null;
+  let dragOffset = 0;
+  let suppressBookClick = false;
 
   const getView = () => {
     const hash = location.hash.replace(/^#/, "").toLowerCase();
-    if (hash === "contact") return "connect";
-    if (hash === "notes") return "note";
     return views.has(hash) ? hash : "posts";
   };
 
@@ -59,7 +64,7 @@
 
   const animateReveals = root => {
     if (!motion || !ScrollTrigger || !root) return;
-    const items = $$(".essay-card, .book-card, .social-card, .author-note-card, .mail-panel, .social-panel", root)
+    const items = $(".essay-card, .book-slide, .author-note-card", root)
       .filter(item => item.dataset.revealReady !== "true");
     items.forEach(item => { item.dataset.revealReady = "true"; });
     if (items.length) gsap.fromTo(items, { opacity: 0, y: 22 }, {
@@ -104,6 +109,8 @@
     requestAnimationFrame(() => {
       moveNavIndicator();
       animateReveals(incoming);
+      if (name === "books") requestAnimationFrame(updateBookCarousel);
+      if (name === "posts") animateHero();
       if (ScrollTrigger) ScrollTrigger.refresh();
     });
   };
@@ -120,8 +127,13 @@
     }
   }));
 
-  window.addEventListener("hashchange", () => switchView(getView(), { updateHash: false }));
-  window.addEventListener("popstate", () => switchView(getView(), { updateHash: false }));
+  const syncViewHash = () => {
+    const next = getView();
+    if (location.hash !== "#" + next) history.replaceState(null, "", "#" + next);
+    switchView(next, { updateHash: false });
+  };
+  window.addEventListener("hashchange", syncViewHash);
+  window.addEventListener("popstate", syncViewHash);
 
   if (mobileToggle && nav) mobileToggle.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
@@ -237,22 +249,69 @@
   });
   readerScroll.addEventListener("scroll", updateReaderProgress, { passive: true });
 
-  const bookGrid = $("#book-grid");
-  bookGrid.innerHTML = books.map((book, index) =>
-    '<button class="book-card" type="button" data-book-id="' + escapeHTML(book.id) + '" style="--book-hue:' + Number(book.hue || 155) + '" aria-haspopup="dialog">' +
-      '<span class="book-spine"><span class="book-number">' + String(index + 1).padStart(2, "0") + '</span><strong>' + escapeHTML(book.title) + '</strong></span>' +
-      '<span class="book-author">' + escapeHTML(book.author) + '</span>' +
-      '<span class="book-card-bottom"><span class="status-pill ' + (book.status === "Finished" ? "is-finished" : "is-reading") + '">' + escapeHTML(book.status || "On the shelf") + '</span><span class="book-open-mark" aria-hidden="true">↗</span></span>' +
-    '</button>'
-  ).join("");
-  $("#book-count").textContent = String(books.length).padStart(2, "0") + " TITLES INDEXED";
-  $("#books-meta-count").textContent = String(books.length).padStart(2, "0") + " TITLES";
+  const bookMarkup = (book, index) => {
+    const title = escapeHTML(book.title);
+    const author = escapeHTML(book.author);
+    const status = escapeHTML(book.status || "Reading");
+    return '<div class="book-slide" data-book-slide="' + index + '">' +
+      '<button class="book-card" type="button" data-book-index="' + index + '" aria-pressed="false" aria-haspopup="dialog" aria-label="' + title + ' by ' + author + '. Open reading note.">' +
+        '<span class="book-object">' +
+          '<span class="book-cover" style="--book-hue:' + Number(book.hue || 145) + '">' +
+            '<span class="book-kicker">PERSONAL READING ARCHIVE</span>' +
+            '<span><span class="book-cover-title">' + title + '</span><span class="book-cover-author">' + author + '</span></span>' +
+            '<span class="book-cover-mark" aria-hidden="true"></span>' +
+            '<span class="book-cover-footer"><span>VOL. ' + String(index + 1).padStart(2, "0") + '</span><span>SHS / 2026</span></span>' +
+          '</span>' +
+          '<span class="book-spine-side" aria-hidden="true"></span><span class="book-pages" aria-hidden="true"></span><span class="book-spine-edge" aria-hidden="true"></span>' +
+        '</span>' +
+      '</button></div>';
+  };
+
+  const updateBookCarousel = () => {
+    if (!bookStage || !bookTrack || !books.length) return;
+    activeBookIndex = Math.max(0, Math.min(books.length - 1, activeBookIndex));
+    const width = window.innerWidth <= 380 ? 212 : window.innerWidth <= 680 ? 226 : window.innerWidth <= 900 ? 232 : 250;
+    const gap = window.innerWidth <= 680 ? 22 : 30;
+    bookTrack.style.setProperty("--book-width", width + "px");
+    bookTrack.style.setProperty("--book-gap", gap + "px");
+    const offset = bookStage.clientWidth / 2 - (activeBookIndex * (width + gap) + width / 2) + dragOffset;
+    bookTrack.style.transform = "translate3d(" + offset + "px,0,0)";
+    $$("[data-book-slide]", bookTrack).forEach((slide, index) => {
+      const distance = index - activeBookIndex;
+      const absolute = Math.abs(distance);
+      const scale = Math.max(.68, 1 - absolute * .115);
+      const z = -Math.min(420, absolute * 145);
+      const y = Math.min(48, absolute * 16);
+      slide.style.transform = "translate3d(0," + y + "px," + z + "px) rotateY(" + (distance * -22) + "deg) scale(" + scale + ")";
+      slide.style.opacity = String(Math.max(.12, 1 - absolute * .22));
+      slide.style.zIndex = String(100 - absolute);
+      slide.classList.toggle("is-active", index === activeBookIndex);
+      const card = $(".book-card", slide);
+      card.setAttribute("aria-pressed", String(index === activeBookIndex));
+    });
+    $("#book-active-index").textContent = String(activeBookIndex + 1).padStart(2, "0") + " / " + String(books.length).padStart(2, "0");
+    $("#book-active-title").textContent = books[activeBookIndex] ? books[activeBookIndex].title : "";
+    $("#carousel-progress").style.width = (books.length > 1 ? activeBookIndex / (books.length - 1) * 100 : 100) + "%";
+  };
+
+  const setBookIndex = index => {
+    activeBookIndex = Math.max(0, Math.min(books.length - 1, index));
+    dragOffset = 0;
+    updateBookCarousel();
+  };
+
+  const renderBooks = () => {
+    bookTrack.innerHTML = books.map(bookMarkup).join("");
+    $("#book-count").textContent = String(books.length).padStart(2, "0") + " TITLES INDEXED";
+    updateBookCarousel();
+  };
 
   const modalCard = $(".book-modal-card", bookDialog);
   const openBookModal = id => {
     const book = books.find(item => item.id === id);
     if (!book || bookDialog.open) return;
-    previousBookTrigger = $('[data-book-id="' + CSS.escape(id) + '"]', bookGrid);
+    const index = books.findIndex(item => item.id === id);
+    previousBookTrigger = $('[data-book-index="' + index + '"]', bookTrack);
     $("#book-modal-title").textContent = book.title;
     $("#book-modal-author").textContent = book.author;
     $("#book-modal-description").textContent = book.description || "";
@@ -276,10 +335,98 @@
     }
   };
 
-  bookGrid.addEventListener("click", event => {
-    const card = event.target.closest("[data-book-id]");
-    if (card) openBookModal(card.dataset.bookId);
+  bookTrack.addEventListener("click", event => {
+    if (suppressBookClick) {
+      suppressBookClick = false;
+      event.preventDefault();
+      return;
+    }
+    const card = event.target.closest("[data-book-index]");
+    if (!card) return;
+    const index = Number(card.dataset.bookIndex);
+    setBookIndex(index);
+    openBookModal(books[index].id);
   });
+
+  $("#book-prev").addEventListener("click", () => setBookIndex(activeBookIndex - 1));
+  $("#book-next").addEventListener("click", () => setBookIndex(activeBookIndex + 1));
+
+  carousel.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setBookIndex(activeBookIndex - 1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setBookIndex(activeBookIndex + 1);
+    }
+  });
+
+  bookStage.addEventListener("pointerdown", event => {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    dragState = { x: event.clientX, id: event.pointerId };
+    dragOffset = 0;
+    bookStage.classList.add("is-dragging");
+    bookTrack.classList.add("is-dragging");
+    bookStage.setPointerCapture(event.pointerId);
+  });
+
+  bookStage.addEventListener("pointermove", event => {
+    if (!dragState || dragState.id !== event.pointerId) return;
+    dragOffset = event.clientX - dragState.x;
+    const width = parseFloat(bookTrack.style.getPropertyValue("--book-width")) || 250;
+    const gap = parseFloat(bookTrack.style.getPropertyValue("--book-gap")) || 30;
+    const offset = bookStage.clientWidth / 2 - (activeBookIndex * (width + gap) + width / 2) + dragOffset;
+    bookTrack.style.transform = "translate3d(" + offset + "px,0,0)";
+  });
+
+  const finishBookDrag = event => {
+    if (!dragState || (event && dragState.id !== event.pointerId)) return;
+    const delta = dragOffset;
+    if (Math.abs(delta) > 45) {
+      setBookIndex(activeBookIndex + (delta < 0 ? 1 : -1));
+      suppressBookClick = true;
+      window.setTimeout(() => { suppressBookClick = false; }, 260);
+    } else {
+      dragOffset = 0;
+      updateBookCarousel();
+    }
+    dragState = null;
+    bookStage.classList.remove("is-dragging");
+    bookTrack.classList.remove("is-dragging");
+  };
+
+  bookStage.addEventListener("pointerup", finishBookDrag);
+  bookStage.addEventListener("pointercancel", finishBookDrag);
+  bookStage.addEventListener("lostpointercapture", finishBookDrag);
+  bookStage.addEventListener("wheel", event => {
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(delta) < 12) return;
+    event.preventDefault();
+    setBookIndex(activeBookIndex + (delta > 0 ? 1 : -1));
+  }, { passive: false });
+
+  bookTrack.addEventListener("pointermove", event => {
+    const card = event.target.closest(".book-card");
+    if (!card || dragState) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const object = $(".book-object", card);
+    const cover = $(".book-cover", card);
+    object.style.setProperty("--tilt-x", ((.5 - y) * 9) + "deg");
+    object.style.setProperty("--tilt-y", ((x - .5) * 12) + "deg");
+    cover.style.setProperty("--shine-x", (x * 100) + "%");
+    cover.style.setProperty("--shine-y", (y * 100) + "%");
+  });
+
+  bookTrack.addEventListener("pointerleave", () => {
+    $$(".book-object", bookTrack).forEach(object => {
+      object.style.setProperty("--tilt-x", "0deg");
+      object.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+
   $("#close-book-dialog").addEventListener("click", closeBookModal);
   bookDialog.addEventListener("cancel", event => {
     event.preventDefault();
@@ -289,44 +436,51 @@
     if (event.target === bookDialog) closeBookModal();
   });
 
-  const email = "shanikashameem7@gmail.com";
-  const copyButton = $("#copy-email");
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch (error) {
-      const fallback = document.createElement("textarea");
-      fallback.value = email;
-      fallback.style.position = "fixed";
-      fallback.style.opacity = "0";
-      document.body.appendChild(fallback);
-      fallback.select();
-      document.execCommand("copy");
-      fallback.remove();
+  const animateHero = () => {
+    const heroTitle = $("#posts-title");
+    const heroCopy = $(".hero-copy");
+    if (motion) {
+      gsap.fromTo(".hero-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" });
+      gsap.fromTo(".hero-line > span", { y: 76, rotationX: -23, z: -58, opacity: 0 }, {
+        y: 0, rotationX: 0, z: 28, opacity: 1, duration: 1.18, stagger: .16, ease: "power4.out", delay: .13, clearProps: "transform"
+      });
+      gsap.fromTo([".hero-description", ".hero-bottomline", ".hero-aside"], { opacity: 0, y: 17 }, {
+        opacity: 1, y: 0, duration: .75, stagger: .1, ease: "power3.out", delay: .54
+      });
+    } else {
+      $$(".hero-line > span").forEach(line => { line.style.transform = "none"; line.style.opacity = "1"; });
+      if (heroCopy) heroCopy.style.opacity = "1";
     }
-    copyButton.classList.add("is-copied");
-    $("#copy-email-label").textContent = "Copied!";
-    setTimeout(() => {
-      copyButton.classList.remove("is-copied");
-      $("#copy-email-label").textContent = "Copy email";
-    }, 2400);
-  });
+    if (!heroTitle) return;
+  };
 
-  $("#mail-compose-form").addEventListener("submit", event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const sender = $("#mail-name").value.trim();
-    const senderEmail = $("#mail-address").value.trim();
-    const subject = $("#mail-subject").value.trim();
-    const message = $("#mail-message").value.trim();
-    const body = "From: " + sender + "\nReply email: " + senderEmail + "\n\n" + message;
-    const mailto = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    $("#mail-form-status").textContent = "Opening your email app with the message draft...";
-    window.location.href = mailto;
-  });
+  const hero = $("#posts-hero");
+  const heroScene = $("#hero-3d-scene");
+  const heroTitle = $("#posts-title");
+  if (hero && heroScene && heroTitle) {
+    hero.addEventListener("pointermove", event => {
+      if (reduced || event.pointerType === "touch") return;
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      if (motion) {
+        gsap.to(heroScene, { rotationY: x * 11, rotationX: -y * 8, x: x * 17, y: y * 12, duration: .85, ease: "power3.out", overwrite: true });
+        gsap.to(heroTitle, { rotationY: x * 2.8, rotationX: -y * 2.2, z: 20, duration: .9, ease: "power3.out", overwrite: true });
+      } else {
+        heroScene.style.transform = "perspective(1200px) rotateY(" + (x * 11) + "deg) rotateX(" + (-y * 8) + "deg)";
+      }
+    });
+    hero.addEventListener("pointerleave", () => {
+      if (motion) {
+        gsap.to(heroScene, { rotationY: 0, rotationX: 0, x: 0, y: 0, duration: 1.1, ease: "power3.out" });
+        gsap.to(heroTitle, { rotationY: 0, rotationX: 0, z: 0, duration: 1.1, ease: "power3.out" });
+      } else {
+        heroScene.style.transform = "";
+      }
+    });
+  }
 
-  $$(".send-button, .copy-email, .filter-button, .reader-return").forEach(element => {
+  $(".send-button, .filter-button, .reader-return").forEach(element => {
     element.addEventListener("pointermove", event => {
       if (reduced || window.innerWidth <= 700) return;
       const rect = element.getBoundingClientRect();
@@ -354,11 +508,17 @@
       event.preventDefault();
       postSearch.focus();
     }
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      mobileToggle.setAttribute("aria-expanded", "false");
+    }
   });
 
   $("#current-year").textContent = String(new Date().getFullYear());
   renderPosts();
+  renderBooks();
   const initialView = getView();
+  if (location.hash !== "#" + initialView) history.replaceState(null, "", "#" + initialView);
   views.forEach((view, key) => {
     const selected = key === initialView;
     view.hidden = !selected;
@@ -371,12 +531,16 @@
   });
   requestAnimationFrame(() => {
     moveNavIndicator();
+    moveFilterIndicator();
+    if (activeView === "posts") animateHero();
+    if (activeView === "books") updateBookCarousel();
     animateReveals(views.get(activeView));
     if (ScrollTrigger) ScrollTrigger.refresh();
   });
   window.addEventListener("resize", () => {
     moveNavIndicator();
     moveFilterIndicator();
+    updateBookCarousel();
   }, { passive: true });
 
   const finishPreloader = () => {
