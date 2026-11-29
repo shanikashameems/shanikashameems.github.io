@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">SHOE DOG</title><desc id="desc">Running shoe on a track beside an open book, for a personal Shoe Dog book review</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122b45"/><stop offset=".58" stop-color="#091523"/><stop offset="1" stop-color="#050b14"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#163a5b"/><stop offset="1" stop-color="#071321"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#168bd0" stop-opacity=".4"/><stop offset=".65" stop-color="#e52b4b" stop-opacity=".12"/><stop offset="1" stop-color="#081321" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#8dd9ff" opacity=".2"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#dots)" opacity=".5"/>
+<ellipse cx="927" cy="320" rx="330" ry="300" fill="url(#halo)"/>
+<path d="M0 0L1200 675M260 -80L1240 470M-100 310L760 675" stroke="#4ba7db" stroke-width="2" opacity=".12"/>
+<g opacity=".3" fill="none" stroke="#7bcfff" stroke-width="2">
+ <path d="M790 0L930 300 1200 120M1200 0L930 300 1200 590M790 675L930 300 600 460"/>
+ <path d="M820 118q110 90 220 0M750 220q180 120 360 0M730 420q200-110 400 0"/>
+</g>
+<path d="M0 0H25V675H0z" fill="#ed2948"/>
+<path d="M68 83h116" stroke="#ed2948" stroke-width="7" stroke-linecap="round"/>
+<text x="68" y="125" fill="#83cfff" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="5">EARTH-616 / FIELD NOTES</text>
+<text x="68" y="250" fill="#f4f8ff" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="1.5">SHOE DOG</text>
+<text x="68" y="310" fill="#f04b67" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="3">A BOOK THAT CHANGED MY THINKING</text>
+<path d="M68 365h440" stroke="#477da2" stroke-width="2" opacity=".7"/>
+<text x="68" y="421" fill="#b8cde0" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">A LITTLE MOMENT FROM MY UNIVERSE</text>
+<g transform="translate(0 0)"><g filter="url(#shadow)"><path d="M710 400q60-60 135-40l78 35 83 8q55 8 74 52l-18 40H720q-47-20-10-95z" fill="#ed2948" stroke="#ffc5cf" stroke-width="8"/><path d="M815 376l45-90q20-36 42-12l82 100-61 19z" fill="#17679c" stroke="#9cddff" stroke-width="7"/><path d="M850 306l54 58m-27-70l54 57m-28-67l53 58" stroke="#eaf6ff" stroke-width="8" stroke-linecap="round"/><path d="M700 526q185-78 390 0" fill="none" stroke="#f2c65c" stroke-width="9" stroke-dasharray="18 15"/><path d="M1040 150q-65-35-130 0v160q65-35 130 0z" fill="#f2efdf" stroke="#8bd6ff" stroke-width="7"/><path d="M1040 150q65-35 130 0v160q-65-35-130 0z" fill="#e2e8e6" stroke="#8bd6ff" stroke-width="7"/><path d="M1040 150v160" stroke="#ed2948" stroke-width="6"/></g></g>
+<g transform="translate(1090 60)"><circle r="36" fill="#071321" stroke="#ed2948" stroke-width="3"/><path d="M-14-9l-10-12m4 24l-18 0m24 8l-12 12m38-32l10-12m-4 24l18 0m-24 8l12 12m-20-31l-4-13m16 13l4-13m-16 40l-4 13m16-13l4 13" stroke="#a9dfff" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="6" ry="9" fill="#ed2948"/></g>
+<text x="1090" y="635" fill="#84b9d9" font-family="Arial,sans-serif" font-size="18" text-anchor="end" letter-spacing="3">SHANIKA'S JOURNAL · 10</text>
+</svg>
