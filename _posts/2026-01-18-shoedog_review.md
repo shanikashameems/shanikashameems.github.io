@@ -1,8 +1,8 @@
 ---
 layout: default
 title: SHOE DOG by Phil Knight
-image: /assets/thumb-shoedog-runner.svg
-image_alt: "Spider-Man mask and a running shoe on a New York rooftop, wrapped in web lines"
+image: "/assets/posts/2026-01-18-shoedog_review.svg"
+image_alt: "Running shoe on a track beside an open book, for a personal Shoe Dog book review"
 ---
 
 This is one of the books in my stack that changed my idea about my life. Usually whenever I read a book, I focus on the takeaways from the book and this book is one 
