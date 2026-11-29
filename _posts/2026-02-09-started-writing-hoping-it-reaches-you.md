@@ -3,6 +3,8 @@ layout: default
 title: "Started writing, hoping it reaches you"
 date: "2026-02-09 00:00:00 +0530"
 excerpt: "Started a book about the thin line between friendship and a relationship, and the feelings that sit somewhere in between."
+image: "/assets/posts/2026-02-09-started-writing-hoping-it-reaches-you.svg"
+image_alt: "Open journal and two connected message bubbles with a small red heart"
 ---
 
 Started writing something new today.
