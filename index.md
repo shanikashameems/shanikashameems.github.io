@@ -6,7 +6,7 @@ title: Journal
 <section class="journal-hero cinematic-home">
   <div class="hero-copy">
     <div class="eyebrow">EARTH-616 · SHANIKA'S SPIDER-VERSE</div>
-    <h1>My own little corner of the <em>Spider-Verse.</em></h1>
+    <h1 class="hero-typewriter" data-typewriter aria-label="My own little corner of the Spider-Verse."><span data-typewriter-lead>My own little corner of the </span><em data-typewriter-word>Spider-Verse.</em><span class="typewriter-caret" aria-hidden="true"></span></h1>
     <p class="hero-lede">A personal universe of ideas, books, projects, late-night thoughts and moments worth saving. New York has its friendly neighbourhood Spider-Man. This is my corner of the web.</p>
     <div class="hero-meta">SHANIKA · READER, BUILDER, FRIENDLY NEIGHBOURHOOD OVERTHINKER</div>
     <div class="handwritten" style="margin-top:18px">with great curiosity... and a little responsibility.</div>
@@ -56,11 +56,11 @@ title: Journal
 <section class="home-recent-feed reveal" id="missions-feed">
  <div class="section-head">
   <div><div class="eyebrow">Transmission log · Earth-616</div><h2>Recently written</h2></div>
-  <span class="ig-feed-count">FIELD NOTES / 04</span>
+  <span class="ig-feed-count">FIELD NOTES / 09</span>
  </div>
  <div class="ig-feed-layout">
   <div class="home-post-grid">
-  {% for post in site.posts limit:4 %}
+  {% for post in site.posts limit:9 %}
   {% assign social_id = post.url | slugify %}
   <article class="home-post-card" id="feed-{{ social_id }}" data-social-post data-post-id="{{ social_id }}">
    <header class="ig-post-header">
@@ -114,7 +114,7 @@ title: Journal
   <aside class="ig-post-index" aria-label="Post index">
    <div class="ig-index-heading"><small>YOUR FIELD ARCHIVE</small><strong>JUMP TO A POST</strong></div>
    <ol>
-    {% for post in site.posts limit:4 %}
+    {% for post in site.posts limit:9 %}
     <li>
      <a href="{{ post.url | relative_url }}" data-post-index-link="{{ post.url | slugify }}">
       <span class="ig-index-number">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
