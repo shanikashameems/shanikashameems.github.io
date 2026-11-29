@@ -3,6 +3,8 @@ layout: default
 title: "My first vote"
 date: "2026-04-23 00:00:00 +0530"
 excerpt: "April 23 was my first time voting. A new experience, and a reminder that my voice has a place in the bigger picture."
+image: "/assets/posts/2026-04-23-first-time-voting.svg"
+image_alt: "Illustrated ballot box receiving a checked ballot slip, in a comic-book style"
 ---
 
 **First time voting.**
