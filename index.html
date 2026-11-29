@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A personal archive of software experiments, AI engineering, books, and reflections on human connection by Shanika Shameem S.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shanika Shameem S — Personal Archive">
+  <meta property="og:description" content="Software experiments, AI engineering, books, and the human things worth keeping.">
+  <meta property="og:url" content="https://shanikashameems.github.io/">
+  <title>Shanika Shameem S — Personal Archive</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="site-noise" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Shanika Shameem S home">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">Shanika Shameem S</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#essays">Essays</a>
+      <a href="#field-notes">Field Notes</a>
+      <a href="#reading-shelf">Reading Shelf</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-trigger" id="open-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.3 4.3"></path></svg>
+        <span>Search archive</span>
+        <kbd>⌘ K</kbd>
+      </button>
+      <button class="mobile-menu-trigger" id="mobile-menu-trigger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> PERSONAL ARCHIVE <span class="eyebrow-divider">/</span> EST. 2025</p>
+        <h1 class="hero-title" id="hero-title"><span class="hero-line"><span>Shanika</span></span><span class="hero-line hero-line-muted"><span>Shameem S<span class="hero-period">.</span></span></span></h1>
+        <p class="hero-description">A quiet place for software experiments, AI engineering, books, and reflections on the human connections that make everything else matter.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#essays">Explore the archive <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#reading-shelf">Browse the reading shelf <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-aside" aria-label="Archive overview">
+        <div class="orbital-mark" aria-hidden="true"><span class="orbital-ring ring-one"></span><span class="orbital-ring ring-two"></span><span class="orbital-core"></span><span class="orbital-spark spark-a"></span><span class="orbital-spark spark-b"></span></div>
+        <div class="hero-index"><span>ARCHIVE INDEX</span><strong>01—∞</strong></div>
+        <p>Built from curiosity.<br>Kept for the future.</p>
+      </div>
+      <div class="hero-bottomline"><span>THOUGHTS, BUILDS & SMALL MOMENTS</span><span>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span></div>
+    </section>
+
+    <section class="archive-section page-shell" id="essays" aria-labelledby="essays-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 <span>/</span> THE WRITTEN ARCHIVE</p>
+          <h2 id="essays-title">Essays & <span>journal entries.</span></h2>
+        </div>
+        <p class="section-intro">Longer thoughts, things learned the hard way, and moments I wanted to keep somewhere safe.</p>
+      </div>
+      <div class="essay-toolbar">
+        <div class="filter-bar" id="essay-filters" role="group" aria-label="Filter essays by category">
+          <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span data-filter-count="all"></span></button>
+          <button class="filter-button" type="button" data-filter="Reflections" aria-pressed="false">Reflections</button>
+          <button class="filter-button" type="button" data-filter="Tech & AI" aria-pressed="false">Tech & AI</button>
+          <button class="filter-button" type="button" data-filter="Life" aria-pressed="false">Life</button>
+        </div>
+        <p class="archive-count" id="essay-count" aria-live="polite"></p>
+      </div>
+      <div class="essay-grid" id="essay-grid" aria-live="polite"></div>
+      <p class="empty-state" id="essay-empty" hidden>No entries in this corner yet.</p>
+    </section>
+
+    <section class="notes-section page-shell" id="field-notes" aria-labelledby="notes-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 <span>/</span> SMALL SIGNALS</p>
+          <h2 id="notes-title">Field <span>notes.</span></h2>
+        </div>
+        <p class="section-intro">Short fragments from the days that made the archive. The little things deserve a timestamp too.</p>
+      </div>
+      <div class="field-note-grid" id="field-note-grid"></div>
+    </section>
+
+    <section class="books-section page-shell" id="reading-shelf" aria-labelledby="books-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 <span>/</span> THE READING SHELF</p>
+          <h2 id="books-title">Stories that <span>stay.</span></h2>
+        </div>
+        <p class="section-intro">A small record of the books I’ve picked up, finished, and carried into everyday life.</p>
+      </div>
+      <div class="books-toolbar"><p class="archive-count" id="book-count"></p><span class="books-hint">SELECT A BOOK TO OPEN ITS NOTE <b aria-hidden="true">↗</b></span></div>
+      <div class="book-grid" id="book-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">S</span><span class="brand-name">Shanika Shameem S</span></a>
+      <p>A personal archive, still in progress.</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:shanikashameem7@gmail.com">Email <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/shanikashameem" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/shanikashameems" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year"></span> SHANIKA SHAMEEM S</span><a href="#top">BACK TO TOP ↑</a><span>MADE WITH CURIOSITY <i>✳</i></span></div>
+  </footer>
+
+  <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+    <div class="reader-progress-track"><span id="reader-progress"></span></div>
+    <div class="reader-panel">
+      <header class="reader-header">
+        <a class="brand reader-brand" href="#top"><span class="brand-mark">S</span><span class="brand-name">Shanika Shameem S</span></a>
+        <span class="reader-context">PERSONAL ARCHIVE <span>/</span> READING VIEW</span>
+        <button class="icon-button reader-close" id="close-reader" type="button" aria-label="Close reading view"><span></span><span></span></button>
+      </header>
+      <article class="reader-article">
+        <div class="reader-meta"><span id="reader-date"></span><span class="meta-divider">/</span><span id="reader-reading-time"></span><span class="reader-category" id="reader-category"></span></div>
+        <h2 id="reader-title"></h2>
+        <p class="reader-excerpt" id="reader-excerpt"></p>
+        <div class="reader-rule"><span></span></div>
+        <div class="reader-body" id="reader-body"></div>
+        <div class="reader-endmark"><span></span><span>END OF ENTRY</span><span></span></div>
+        <button class="reader-return" id="reader-return" type="button">Back to the archive <span aria-hidden="true">↑</span></button>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-panel">
+      <div class="search-panel-top"><span class="eyebrow" id="search-title">ARCHIVE SEARCH</span><button class="icon-button search-close" id="close-search" type="button" aria-label="Close search"><span></span><span></span></button></div>
+      <label class="search-input-wrap" for="archive-search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.3 4.3"></path></svg><input id="archive-search-input" type="search" placeholder="Search essays, notes, books…" autocomplete="off" spellcheck="false"><kbd>ESC</kbd></label>
+      <div class="search-results" id="search-results" aria-live="polite"><p class="search-hint">Start typing to search the archive.</p></div>
+      <div class="search-shortcuts"><span><kbd>↵</kbd> OPEN RESULT</span><span><kbd>ESC</kbd> CLOSE</span></div>
+    </div>
+  </dialog>
+
+
+</body>
+</html>
