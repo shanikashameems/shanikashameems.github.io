@@ -3,6 +3,8 @@ layout: default
 title: "Byte Tree.in meets the startup world"
 date: "2026-01-22 00:00:00 +0530"
 excerpt: "A StartupTN event at Excel Global School gave us a chance to introduce Byte Tree.in and see the business side of building an idea."
+image: "/assets/posts/2026-01-22-startuptn-excel-global-school.svg"
+image_alt: "Startup expo illustration with a presentation booth, small robot and embroidery hoop"
 ---
 
 A day outside the usual routine, and a pretty useful one for Byte Tree.in.
