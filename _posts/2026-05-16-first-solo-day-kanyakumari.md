@@ -3,6 +3,8 @@ layout: default
 title: "A little solo date across Kanyakumari"
 date: "2026-05-16 00:00:00 +0530"
 excerpt: "My first-ever solo trip across Kanyakumari, with shopping, me-time, and no waiting for anyone."
+image: "/assets/posts/2026-05-16-first-solo-day-kanyakumari.svg"
+image_alt: "Illustrated solo travel journal with a map pin, shopping bags and a coastal road"
 ---
 
 **My first-ever solo trip.** Just me, Kanyakumari, and a day that I decided to make my own.
