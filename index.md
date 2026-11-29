@@ -3,6 +3,8 @@ layout: default
 title: Journal
 ---
 
+{% assign recent_posts = site.posts | sort: "date" | reverse %}
+
 <section class="journal-hero cinematic-home">
   <div class="hero-copy">
     <div class="eyebrow">EARTH-616 · SHANIKA'S SPIDER-VERSE</div>
@@ -60,7 +62,7 @@ title: Journal
  </div>
  <div class="ig-feed-layout">
   <div class="home-post-grid">
-  {% for post in site.posts limit:9 %}
+  {% for post in recent_posts limit:9 %}
   {% assign social_id = post.url | slugify %}
   <article class="home-post-card" id="feed-{{ social_id }}" data-social-post data-post-id="{{ social_id }}">
    <header class="ig-post-header">
@@ -114,7 +116,7 @@ title: Journal
   <aside class="ig-post-index" aria-label="Post index">
    <div class="ig-index-heading"><small>YOUR FIELD ARCHIVE</small><strong>JUMP TO A POST</strong></div>
    <ol>
-    {% for post in site.posts limit:9 %}
+    {% for post in recent_posts limit:9 %}
     <li>
      <a href="{{ post.url | relative_url }}" data-post-index-link="{{ post.url | slugify }}">
       <span class="ig-index-number">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
