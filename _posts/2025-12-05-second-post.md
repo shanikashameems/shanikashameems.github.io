@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Unheard journey beginss!!
-image: /assets/thumb-chatbot-orbit.svg
-image_alt: "Spider-Man mask beside glowing message bubbles and web signals, like a conversation across the Spider-Verse"
+image: "/assets/posts/2025-12-05-second-post.svg"
+image_alt: "Two glowing message bubbles and a small chatbot face in a webbed digital space"
 ---
 
 Second day today!
