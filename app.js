@@ -480,7 +480,7 @@
     });
   }
 
-  $(".send-button, .filter-button, .reader-return").forEach(element => {
+  $(".filter-button, .reader-return").forEach(element => {
     element.addEventListener("pointermove", event => {
       if (reduced || window.innerWidth <= 700) return;
       const rect = element.getBoundingClientRect();
@@ -543,18 +543,4 @@
     updateBookCarousel();
   }, { passive: true });
 
-  const finishPreloader = () => {
-    const preloader = $("#preloader");
-    if (!preloader || preloader.classList.contains("is-leaving")) return;
-    const progress = $("#preloader-progress");
-    if (motion) gsap.to(progress, { width: "100%", duration: .45, ease: "power2.out", onComplete: () => preloader.classList.add("is-leaving") });
-    else {
-      progress.style.width = "100%";
-      preloader.classList.add("is-leaving");
-    }
-    setTimeout(() => preloader.remove(), 1450);
-  };
-  window.addEventListener("load", finishPreloader, { once: true });
-  if (document.readyState === "complete") finishPreloader();
-  setTimeout(finishPreloader, 3200);
 })();
