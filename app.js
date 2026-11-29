@@ -64,7 +64,7 @@
 
   const animateReveals = root => {
     if (!motion || !ScrollTrigger || !root) return;
-    const items = $(".essay-card, .book-slide, .author-note-card", root)
+    const items = $$(".essay-card, .book-slide, .author-note-card", root)
       .filter(item => item.dataset.revealReady !== "true");
     items.forEach(item => { item.dataset.revealReady = "true"; });
     if (items.length) gsap.fromTo(items, { opacity: 0, y: 22 }, {
@@ -480,7 +480,7 @@
     });
   }
 
-  $(".filter-button, .reader-return").forEach(element => {
+  $$(".filter-button, .reader-return").forEach(element => {
     element.addEventListener("pointermove", event => {
       if (reduced || window.innerWidth <= 700) return;
       const rect = element.getBoundingClientRect();
