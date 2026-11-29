@@ -1,8 +1,8 @@
 ---
 layout: default
 title: My First Blog Post
-image: /assets/thumb-origin-notes.svg
-image_alt: "Spider-Man mask on a New York rooftop beside an open journal, with web lines and a red-blue city skyline"
+image: "/assets/posts/2025-12-01-my-first-post.svg"
+image_alt: "Open notebook with a pen and a red-blue web motif, marking the first blog entry"
 ---
 
 So this is me Shanika and this is my first ever blog
