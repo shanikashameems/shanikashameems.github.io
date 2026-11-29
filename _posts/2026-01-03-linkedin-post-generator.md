@@ -1,8 +1,8 @@
 ---
 layout: default
 title: LinkedIn Post Generator
-image: /assets/thumb-ai-post-lab.svg
-image_alt: "Spider-Man mask beside a futuristic creator workstation, web-shooting lines and floating post panels"
+image: "/assets/posts/2026-01-03-linkedin-post-generator.svg"
+image_alt: "AI writing workstation with prompt cards and generated post panel"
 ---
 The problem is simple: you dont feel to post coz you dont have the right content
 So i simplified this by creating a linkedin post generator
