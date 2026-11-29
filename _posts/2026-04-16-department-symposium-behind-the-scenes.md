@@ -3,6 +3,8 @@ layout: default
 title: "The symposium, from tabs to stage"
 date: "2026-04-16 00:00:00 +0530"
 excerpt: "Our department symposium meant websites, forms, accounts, registrations, stage work, and MC duties. Basically, a little bit of everything."
+image: "/assets/posts/2026-04-16-department-symposium-behind-the-scenes.svg"
+image_alt: "Comic-style symposium scene combining a laptop, registration clipboard and stage microphone"
 ---
 
 Department symposium day, and we somehow managed to be involved in almost every corner of it.
