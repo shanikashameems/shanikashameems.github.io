@@ -3,6 +3,8 @@ layout: default
 title: "One more little milestone: driver's license"
 date: "2026-05-03 00:00:00 +0530"
 excerpt: "Got my driver's license. A small card, but it came with a very satisfying sense of progress."
+image: "/assets/posts/2026-05-03-got-my-drivers-license.svg"
+image_alt: "Comic illustration of a driver's license card above a winding road and a small car"
 ---
 
 **Got my driver's license!**
