@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#030303">
-  <meta name="description" content="A personal journal and digital archive of essays, field notes, books, software experiments, and reflections by Shanika Shameem S.">
+  <meta name="theme-color" content="#020202">
+  <meta name="description" content="A personal digital journal by Shanika Shameem S: essays, notes, books, and ideas worth keeping.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Shanika Shameem S — Personal Journal">
-  <meta property="og:description" content="A considered archive of things built, books read, and moments worth keeping.">
+  <meta property="og:title" content="Shanika Shameem S — Digital Journal">
+  <meta property="og:description" content="A quiet place for ideas, experiments, books, and moments worth keeping.">
   <meta property="og:url" content="https://shanikashameems.github.io/">
-  <title>Shanika Shameem S — Personal Journal</title>
+  <title>Shanika Shameem S — Digital Journal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -21,10 +21,10 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="preloader" id="preloader" aria-label="Loading journal" role="status">
+  <div class="preloader" id="preloader" role="status" aria-label="Preparing the journal">
     <div class="preloader-inner">
       <span class="preloader-mark">S</span>
-      <p class="preloader-name" aria-label="Shanika Shameem S"><span>SHANIKA</span><span>SHAMEEM S</span></p>
+      <p class="preloader-name"><span>SHANIKA</span><span>SHAMEEM S</span></p>
       <div class="preloader-track"><span id="preloader-progress"></span></div>
       <span class="preloader-caption">PREPARING YOUR ARCHIVE</span>
     </div>
@@ -34,28 +34,31 @@
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="brand" href="#posts" aria-label="Shanika Shameem S, Posts">
-      <span class="brand-mark">S</span>
+      <span class="brand-status"></span>
       <span class="brand-name">Shanika Shameem S</span>
     </a>
-    <nav class="main-nav" aria-label="Journal views" role="tablist">
-      <a href="#posts" data-view-link="posts" role="tab" aria-selected="true">Posts</a>
-      <a href="#notes" data-view-link="notes" role="tab" aria-selected="false">Notes</a>
-      <a href="#books" data-view-link="books" role="tab" aria-selected="false">Books</a>
-      <a href="#contact" data-view-link="contact" role="tab" aria-selected="false">Contact</a>
+    <nav class="main-nav" aria-label="Journal views">
+      <a href="#posts" data-view-link="posts" aria-current="page">Posts</a>
+      <a href="#note" data-view-link="note">Note</a>
+      <a href="#books" data-view-link="books">Books</a>
+      <a href="#contact" data-view-link="contact">Contact</a>
       <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <main id="view-stage" aria-live="polite">
+  <main id="view-stage">
     <section class="view view-posts is-active" id="posts" data-view="posts" aria-labelledby="posts-title">
       <div class="page-shell">
         <div class="posts-hero">
           <div class="hero-copy">
-            <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> PERSONAL JOURNAL <span class="eyebrow-divider">/</span> EST. 2025</p>
+            <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> PERSONAL JOURNAL <i>/</i> EST. 2025</p>
             <h1 class="hero-title" id="posts-title"><span class="hero-line"><span>Shanika</span></span><span class="hero-line hero-line-muted"><span>Shameem S<span class="hero-period">.</span></span></span></h1>
             <p class="hero-description">A personal archive of software experiments, AI engineering, books, and the small human moments that make everything else matter.</p>
             <div class="hero-bottomline"><span>THOUGHTS, BUILDS & SMALL MOMENTS</span><span>THE WRITTEN ARCHIVE <b aria-hidden="true">↓</b></span></div>
@@ -68,9 +71,10 @@
         </div>
 
         <div class="section-heading posts-heading">
-          <div><p class="eyebrow">01 <span>/</span> THE WRITTEN ARCHIVE</p><h2>Posts <span>& essays.</span></h2></div>
+          <div><p class="eyebrow">01 <i>/</i> THE WRITTEN ARCHIVE</p><h2>Posts <span>& essays.</span></h2></div>
           <p class="section-intro">Longer thoughts, things learned the hard way, and moments I wanted to keep somewhere safe.</p>
         </div>
+
         <div class="post-toolbar">
           <div class="filter-bar" id="essay-filters" role="group" aria-label="Filter posts by category">
             <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
@@ -82,47 +86,64 @@
           <label class="post-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="post-search" type="search" placeholder="Search posts..." autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
           <p class="archive-count" id="essay-count" aria-live="polite"></p>
         </div>
+
         <div class="essay-grid" id="essay-grid" aria-live="polite"></div>
-        <p class="empty-state" id="essay-empty" hidden>No entries in this corner yet.</p>
+        <p class="empty-state" id="essay-empty" hidden>No entries match that search. Try another phrase.</p>
       </div>
     </section>
 
-    <section class="view view-notes" id="notes" data-view="notes" aria-labelledby="notes-title" hidden>
-      <div class="page-shell notes-page">
+    <section class="view view-note" id="note" data-view="note" aria-labelledby="note-title" hidden>
+      <div class="page-shell note-page">
         <div class="view-intro">
-          <p class="eyebrow"><span class="status-dot"></span> 02 <span>/</span> SMALL SIGNALS</p>
-          <h1 id="notes-title">Field <span>notes.</span></h1>
-          <p>Short fragments from the days that made the archive. The little things deserve a timestamp too.</p>
-          <div class="view-meta"><span id="note-count">00 FRAGMENTS</span><span>NEWEST FIRST</span></div>
+          <p class="eyebrow"><span class="status-dot"></span> 02 <i>/</i> A PERSONAL TRANSMISSION</p>
+          <span class="note-stamp"><span>EARTH-616 / PERSONAL LOG</span><span>TRANSMISSION 001 · OPEN</span></span>
+          <h1 id="note-title">A note from HQ. <span class="note-heart">♡</span></h1>
+          <p class="note-welcome">Hey, you. Glad you found this little corner of the multiverse.</p>
         </div>
-        <div class="field-note-grid" id="field-note-grid"></div>
+        <article class="author-note-card">
+          <div class="note-copy">
+            <p>This is my little HQ on the internet: a place for tiny wins, big plans, unfinished ideas and everyday plot twists. Every entry captures a moment from my side of the web.</p>
+            <p>Some pages are full missions; others are quick thoughts. No perfect script or fixed storyline, just life as it happens.</p>
+          </div>
+          <aside class="note-aside">
+            <div class="note-quote"><span class="note-quote-kicker">FIELD NOTE // 001</span><br>Not every day needs a heroic origin story. Sometimes showing up is the whole mission. ♡</div>
+            <p>Browse the logs, open an issue from the archive, and stay awhile. You don't need a badge to get in.</p>
+            <p class="note-signoff">Stay curious. Stay kind. Keep swinging,<br>Shasha ♡</p>
+          </aside>
+          <span class="note-card-index" aria-hidden="true">S / 001</span>
+        </article>
       </div>
     </section>
 
     <section class="view view-books" id="books" data-view="books" aria-labelledby="books-title" hidden>
       <div class="page-shell books-page">
         <div class="view-intro books-intro">
-          <p class="eyebrow"><span class="status-dot"></span> 03 <span>/</span> THE READING SHELF</p>
+          <p class="eyebrow"><span class="status-dot"></span> 03 <i>/</i> THE READING SHELF</p>
           <h1 id="books-title">Stories that <span>stay.</span></h1>
-          <p>A tactile record of books picked up, finished, and carried into everyday life. Select the centre book to turn it over.</p>
+          <p>A tactile record of books picked up, finished, and carried into everyday life. Choose a cover to open its reading note.</p>
           <div class="view-meta"><span id="book-count">00 TITLES INDEXED</span><span>DRAG · SCROLL · ARROW KEYS</span></div>
         </div>
-        <div class="book-carousel" id="book-carousel" tabindex="0" aria-label="Interactive book carousel. Use left and right arrow keys to browse.">
+        <div class="book-carousel" id="book-carousel" tabindex="0" aria-label="Interactive 3D book carousel. Use arrow keys, drag, or scroll to browse.">
           <button class="carousel-control carousel-prev" id="book-prev" type="button" aria-label="Previous book">‹</button>
-          <div class="book-stage" id="book-stage">
-            <div class="book-track" id="book-track"></div>
-          </div>
+          <div class="book-stage" id="book-stage"><div class="book-track" id="book-track"></div></div>
           <button class="carousel-control carousel-next" id="book-next" type="button" aria-label="Next book">›</button>
-          <div class="carousel-caption"><span id="book-active-index">01 / 23</span><span class="carousel-line"><i id="carousel-progress"></i></span><span id="book-active-title">Shoe Dog</span></div>
+          <div class="carousel-caption"><span id="book-active-index">01 / 23</span><span class="carousel-line"><i id="carousel-progress"></i></span><span id="book-active-title">SELECT A BOOK</span></div>
         </div>
-        <p class="book-interaction-hint">TAP THE CENTRE COVER TO REVEAL YOUR READING NOTE</p>
+        <p class="book-interaction-hint">SELECT ANY COVER TO REVEAL THE READING NOTE</p>
+        <section class="book-detail-panel" id="book-detail-panel" aria-live="polite" hidden>
+          <div class="book-detail-kicker"><span>READING NOTE</span><span id="book-detail-status">FINISHED</span></div>
+          <div class="book-detail-content">
+            <div><p class="eyebrow">ON THE SHELF</p><h2 id="book-detail-title"></h2><p class="book-detail-author" id="book-detail-author"></p></div>
+            <div class="book-detail-copy"><p id="book-detail-description"></p><div class="takeaway-block"><span>WHAT I’M TAKING WITH ME</span><p id="book-detail-takeaway"></p></div></div>
+          </div>
+        </section>
       </div>
     </section>
 
     <section class="view view-contact" id="contact" data-view="contact" aria-labelledby="contact-title" hidden>
       <div class="page-shell contact-page">
         <div class="view-intro">
-          <p class="eyebrow"><span class="status-dot"></span> 04 <span>/</span> OPEN CHANNEL</p>
+          <p class="eyebrow"><span class="status-dot"></span> 04 <i>/</i> OPEN CHANNEL</p>
           <h1 id="contact-title">Let's make <span>something.</span></h1>
           <p>For collaborations, interesting ideas, thoughtful conversations, or a simple hello.</p>
         </div>
@@ -153,15 +174,15 @@
   <footer class="site-footer page-shell">
     <span>© <span id="current-year"></span> SHANIKA SHAMEEM S</span>
     <span>A PERSONAL ARCHIVE, STILL IN PROGRESS.</span>
-    <a href="#posts">BACK TO TOP ↑</a>
+    <a href="#posts">BACK TO POSTS ↑</a>
   </footer>
 
   <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
     <div class="reader-progress-track"><span id="reader-progress"></span></div>
     <div class="reader-scroll" id="reader-scroll">
       <header class="reader-header">
-        <a class="brand" href="#posts"><span class="brand-mark">S</span><span class="brand-name">Shanika Shameem S</span></a>
-        <span class="reader-context">PERSONAL ARCHIVE <span>/</span> READING VIEW</span>
+        <a class="brand" href="#posts"><span class="brand-status"></span><span class="brand-name">Shanika Shameem S</span></a>
+        <span class="reader-context">PERSONAL ARCHIVE <i>/</i> READING VIEW</span>
         <button class="icon-button reader-close" id="close-reader" type="button" aria-label="Close reading view"><span></span><span></span></button>
       </header>
       <article class="reader-article">
