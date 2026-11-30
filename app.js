@@ -425,13 +425,6 @@
   bookStage.addEventListener("pointerup", finishBookDrag);
   bookStage.addEventListener("pointercancel", finishBookDrag);
   bookStage.addEventListener("lostpointercapture", finishBookDrag);
-  bookStage.addEventListener("wheel", event => {
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (Math.abs(delta) < 12) return;
-    event.preventDefault();
-    setBookIndex(activeBookIndex + (delta > 0 ? 1 : -1));
-  }, { passive: false });
-
   bookTrack.addEventListener("pointermove", event => {
     const card = event.target.closest(".book-card");
     if (!card || dragState) return;
