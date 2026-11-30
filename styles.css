@@ -615,24 +615,23 @@ body:has(.view-books.is-active) .scroll-companion{display:none}
 }
 
 
-/* Letter-by-letter homepage name */
-.hero-char{display:inline-block;white-space:pre;will-change:opacity,transform,filter}
-.hero-title.is-typing .hero-char{
-  opacity:0;transform:translate3d(0,.28em,0);filter:blur(3px);
-  animation:hero-type-char .14s steps(1,end) var(--type-delay,0s) both;
+/* Reliable CSS-only letter-by-letter homepage name */
+.hero-char{display:inline-block;white-space:pre;opacity:0;transform:translate3d(0,.28em,0);filter:blur(3px);will-change:opacity,transform,filter}
+.view-posts.is-active .hero-title .hero-char{
+  animation:hero-type-char .16s cubic-bezier(.2,.7,.2,1) var(--type-delay,0s) both;
 }
 @keyframes hero-type-char{
-  to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  0%{opacity:0;transform:translate3d(0,.28em,0);filter:blur(3px)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 }
-.hero-title.is-typing .hero-line-muted>span::after{
+.view-posts.is-active .hero-title .hero-line-muted>span::after{
   display:inline-block;width:.055em;height:.68em;margin-left:.11em;
   vertical-align:-.015em;background:var(--neon);
   box-shadow:0 0 10px rgba(0,255,65,.9),0 0 24px rgba(0,255,65,.45);
-  content:"";opacity:0;
-  animation:hero-caret-blink .78s steps(1,end) 1.6s infinite both;
+  content:"";opacity:0;animation:hero-caret-blink .78s steps(1,end) 1.55s infinite both;
 }
 @keyframes hero-caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){
-  .hero-title.is-typing .hero-char{animation:none!important;opacity:1;transform:none;filter:none}
-  .hero-title.is-typing .hero-line-muted>span::after{animation:none!important;opacity:1}
+  .hero-char{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .view-posts.is-active .hero-title .hero-line-muted>span::after{animation:none!important;opacity:1}
 }

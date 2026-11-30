@@ -536,38 +536,14 @@
   });
 
   const animateHero = () => {
-    const heroTitle = $("#posts-title");
     const heroCopy = $(".hero-copy");
-    if (heroTitle) {
-      let characterIndex = 0;
-      $(".hero-line > span", heroTitle).forEach(line => {
-        if (line.dataset.typewriterReady !== "true") {
-          const characters = Array.from(line.textContent);
-          line.replaceChildren();
-          characters.forEach(character => {
-            const letter = document.createElement("span");
-            letter.className = character === "." ? "hero-char hero-period" : "hero-char";
-            letter.textContent = character === " " ? "\u00a0" : character;
-            line.appendChild(letter);
-          });
-          line.dataset.typewriterReady = "true";
-        }
-        $(".hero-char", line).forEach(letter => {
-          letter.style.setProperty("--type-delay", (0.14 + characterIndex * 0.075) + "s");
-          characterIndex += 1;
-        });
-      });
-      heroTitle.classList.remove("is-typing");
-      void heroTitle.offsetWidth;
-      heroTitle.classList.add("is-typing");
-    }
     if (motion) {
       gsap.fromTo(".hero-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" });
       gsap.fromTo([".hero-description", ".hero-bottomline", ".hero-aside"], { opacity: 0, y: 17 }, {
         opacity: 1, y: 0, duration: .75, stagger: .1, ease: "power3.out", delay: .54
       });
-    } else {
-      if (heroCopy) heroCopy.style.opacity = "1";
+    } else if (heroCopy) {
+      heroCopy.style.opacity = "1";
     }
   };
 
