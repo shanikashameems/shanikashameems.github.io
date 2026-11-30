@@ -341,7 +341,7 @@
       event.preventDefault();
       return;
     }
-    const card = event.target.closest("[data-book-index]");
+    const card = event.target instanceof Element ? event.target.closest("[data-book-index]") : null;
     if (!card) return;
     const index = Number(card.dataset.bookIndex);
     setBookIndex(index);
@@ -368,7 +368,8 @@
     dragOffset = 0;
     bookStage.classList.add("is-dragging");
     bookTrack.classList.add("is-dragging");
-    bookStage.setPointerCapture(event.pointerId);
+    const captureTarget = event.target instanceof Element && typeof event.target.setPointerCapture === "function" ? event.target : bookStage;
+    captureTarget.setPointerCapture(event.pointerId);
   });
 
   bookStage.addEventListener("pointermove", event => {
