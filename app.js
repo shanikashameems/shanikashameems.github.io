@@ -558,10 +558,8 @@
         });
       });
       heroTitle.classList.remove("is-typing");
-      if (motion) {
-        void heroTitle.offsetWidth;
-        heroTitle.classList.add("is-typing");
-      }
+      void heroTitle.offsetWidth;
+      heroTitle.classList.add("is-typing");
     }
     if (motion) {
       gsap.fromTo(".hero-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" });
