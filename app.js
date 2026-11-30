@@ -538,25 +538,39 @@
   const animateHero = () => {
     const heroTitle = $("#posts-title");
     const heroCopy = $(".hero-copy");
-    const namePop = $("#home-name-pop");
-    if (namePop) {
-      namePop.classList.remove("is-popped");
-      void namePop.offsetWidth;
-      namePop.classList.add("is-popped");
+    if (heroTitle) {
+      let characterIndex = 0;
+      $(".hero-line > span", heroTitle).forEach(line => {
+        if (line.dataset.typewriterReady !== "true") {
+          const characters = Array.from(line.textContent);
+          line.replaceChildren();
+          characters.forEach(character => {
+            const letter = document.createElement("span");
+            letter.className = character === "." ? "hero-char hero-period" : "hero-char";
+            letter.textContent = character === " " ? "\u00a0" : character;
+            line.appendChild(letter);
+          });
+          line.dataset.typewriterReady = "true";
+        }
+        $(".hero-char", line).forEach(letter => {
+          letter.style.setProperty("--type-delay", (0.14 + characterIndex * 0.075) + "s");
+          characterIndex += 1;
+        });
+      });
+      heroTitle.classList.remove("is-typing");
+      if (motion) {
+        void heroTitle.offsetWidth;
+        heroTitle.classList.add("is-typing");
+      }
     }
     if (motion) {
       gsap.fromTo(".hero-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" });
-      gsap.fromTo(".hero-line > span", { y: 76, rotationX: -23, z: -58, opacity: 0 }, {
-        y: 0, rotationX: 0, z: 28, opacity: 1, duration: 1.18, stagger: .16, ease: "power4.out", delay: .13, clearProps: "transform"
-      });
       gsap.fromTo([".hero-description", ".hero-bottomline", ".hero-aside"], { opacity: 0, y: 17 }, {
         opacity: 1, y: 0, duration: .75, stagger: .1, ease: "power3.out", delay: .54
       });
     } else {
-      $$(".hero-line > span").forEach(line => { line.style.transform = "none"; line.style.opacity = "1"; });
       if (heroCopy) heroCopy.style.opacity = "1";
     }
-    if (!heroTitle) return;
   };
 
   const scrollCompanion = $("#scroll-companion");
