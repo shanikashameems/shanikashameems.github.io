@@ -1,18 +1,21 @@
 (() => {
+  const preloader = document.getElementById("preloader");
+  if (!preloader) return;
+
+  let exitScheduled = false;
   let finished = false;
+  const startedAt = Date.now();
+  const minimumDisplayMs = 2850;
 
-  const finish = () => {
+  const beginExit = () => {
     if (finished) return;
-    const preloader = document.getElementById("preloader");
-    if (!preloader) return;
-
     finished = true;
+
     const progress = document.getElementById("preloader-progress");
     if (progress) progress.style.width = "100%";
     preloader.classList.add("is-leaving");
 
-    // The curtain finishes its 1.05s exit, and visibility flips at 1.18s.
-    // Start the hero typewriter only after that transition has completed.
+    // Trigger the homepage typewriter after the curtain and visibility transition finish.
     window.setTimeout(() => {
       document.body.classList.add("loader-finished");
     }, 1220);
@@ -20,8 +23,16 @@
     window.setTimeout(() => preloader.remove(), 1450);
   };
 
-  if (document.readyState === "complete") finish();
-  else window.addEventListener("load", finish, { once: true });
+  const requestExit = () => {
+    if (exitScheduled || finished) return;
+    exitScheduled = true;
+    const remaining = Math.max(0, minimumDisplayMs - (Date.now() - startedAt));
+    window.setTimeout(beginExit, remaining);
+  };
 
-  window.setTimeout(finish, 3200);
+  if (document.readyState === "complete") requestExit();
+  else window.addEventListener("load", requestExit, { once: true });
+
+  // Fail-safe: never let the loader block the page indefinitely.
+  window.setTimeout(requestExit, 3200);
 })();
