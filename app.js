@@ -538,6 +538,12 @@
   const animateHero = () => {
     const heroTitle = $("#posts-title");
     const heroCopy = $(".hero-copy");
+    const namePop = $("#home-name-pop");
+    if (namePop) {
+      namePop.classList.remove("is-popped");
+      void namePop.offsetWidth;
+      namePop.classList.add("is-popped");
+    }
     if (motion) {
       gsap.fromTo(".hero-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" });
       gsap.fromTo(".hero-line > span", { y: 76, rotationX: -23, z: -58, opacity: 0 }, {
