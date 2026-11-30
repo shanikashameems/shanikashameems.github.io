@@ -110,7 +110,7 @@
       moveNavIndicator();
       animateReveals(incoming);
       if (name === "books") requestAnimationFrame(updateBookCarousel);
-      if (name === "posts") animateHero();
+      if (name === "posts") { animateHero(); updateHeroScroll(); }
       if (ScrollTrigger) ScrollTrigger.refresh();
     });
   };
@@ -468,28 +468,55 @@
 
   const hero = $("#posts-hero");
   const heroScene = $("#hero-3d-scene");
-  const heroTitle = $("#posts-title");
-  if (hero && heroScene && heroTitle) {
+  const heroBookWrap = $("#journal-book-wrap");
+  const heroBook = $("#journal-book");
+  const heroCover = $("#journal-front-cover");
+  const heroPages = $("#journal-pages");
+  const heroCopy = $(".hero-copy");
+  const heroGrid = $(".hero-scene-grid", heroScene);
+  const heroTags = $$(".hero-float-label", heroScene);
+  let heroScrollFrame = 0;
+
+  const updateHeroScroll = () => {
+    if (!hero || !heroBook || !heroCover || !heroCopy || activeView !== "posts") return;
+    if (heroScrollFrame) return;
+    heroScrollFrame = requestAnimationFrame(() => {
+      heroScrollFrame = 0;
+      if (activeView !== "posts") return;
+      const bounds = hero.getBoundingClientRect();
+      const progress = reduced ? 0 : Math.min(1, Math.max(0, -bounds.top / Math.max(bounds.height, 1)));
+      const coverRotation = -7 - progress * 132;
+      const bookScale = 1 - progress * .055;
+      heroCover.style.transform = "rotateY(" + coverRotation + "deg) translateZ(15px)";
+      heroBook.style.transform = "rotateX(" + (10 - progress * 4) + "deg) rotateY(" + (-25 + progress * 13) + "deg) rotateZ(" + (-4 + progress * 3) + "deg) translateY(" + (-34 * progress) + "px) scale(" + bookScale + ")";
+      if (heroPages) heroPages.style.transform = "translateZ(1px) rotateY(" + (-progress * 3) + "deg)";
+      heroCopy.style.transform = "translate3d(0," + (-progress * 56) + "px,0)";
+      heroCopy.style.opacity = String(1 - progress * .24);
+      if (heroGrid) heroGrid.style.transform = "rotateX(68deg) rotateZ(-24deg) translate3d(0," + (progress * 64) + "px," + (-progress * 46) + "px) scale(" + (1 + progress * .12) + ")";
+      heroTags.forEach((tag, index) => {
+        const direction = index % 2 ? 1 : -1;
+        tag.style.transform = "translate3d(" + (direction * progress * (index + 1) * 22) + "px," + (-progress * (index + 1) * 34) + "px,0) rotate(" + (direction * progress * 8) + "deg)";
+        tag.style.opacity = String(1 - progress * .28);
+      });
+      if (heroScene) heroScene.style.setProperty("--scroll-progress", String(progress));
+    });
+  };
+
+  if (hero && heroScene && heroBookWrap) {
     hero.addEventListener("pointermove", event => {
       if (reduced || event.pointerType === "touch") return;
       const bounds = hero.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
       const y = (event.clientY - bounds.top) / bounds.height - .5;
-      if (motion) {
-        gsap.to(heroScene, { rotationY: x * 11, rotationX: -y * 8, x: x * 17, y: y * 12, duration: .85, ease: "power3.out", overwrite: true });
-        gsap.to(heroTitle, { rotationY: x * 2.8, rotationX: -y * 2.2, z: 20, duration: .9, ease: "power3.out", overwrite: true });
-      } else {
-        heroScene.style.transform = "perspective(1200px) rotateY(" + (x * 11) + "deg) rotateX(" + (-y * 8) + "deg)";
-      }
-    });
+      heroBookWrap.style.setProperty("--pointer-tilt-x", (-y * 5) + "deg");
+      heroBookWrap.style.setProperty("--pointer-tilt-y", (x * 7) + "deg");
+    }, { passive: true });
     hero.addEventListener("pointerleave", () => {
-      if (motion) {
-        gsap.to(heroScene, { rotationY: 0, rotationX: 0, x: 0, y: 0, duration: 1.1, ease: "power3.out" });
-        gsap.to(heroTitle, { rotationY: 0, rotationX: 0, z: 0, duration: 1.1, ease: "power3.out" });
-      } else {
-        heroScene.style.transform = "";
-      }
+      heroBookWrap.style.setProperty("--pointer-tilt-x", "0deg");
+      heroBookWrap.style.setProperty("--pointer-tilt-y", "0deg");
     });
+    window.addEventListener("scroll", updateHeroScroll, { passive: true });
+    window.addEventListener("resize", updateHeroScroll, { passive: true });
   }
 
   $$(".filter-button, .reader-return").forEach(element => {
@@ -544,7 +571,7 @@
   requestAnimationFrame(() => {
     moveNavIndicator();
     moveFilterIndicator();
-    if (activeView === "posts") animateHero();
+    if (activeView === "posts") { animateHero(); updateHeroScroll(); }
     if (activeView === "books") updateBookCarousel();
     animateReveals(views.get(activeView));
     if (ScrollTrigger) ScrollTrigger.refresh();
@@ -553,6 +580,7 @@
     moveNavIndicator();
     moveFilterIndicator();
     updateBookCarousel();
+    updateHeroScroll();
   }, { passive: true });
 
 })();
