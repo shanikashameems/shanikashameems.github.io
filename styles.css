@@ -306,3 +306,41 @@ main{min-height:calc(100vh - 140px)}
 @media(prefers-reduced-motion:reduce){
   .posts-hero:before{animation:none!important}
 }
+
+
+/* Homepage-only hero palette: remove every remaining green backdrop glow */
+.ambient-one{
+  background:radial-gradient(circle,rgba(76,201,240,.72),rgba(139,124,255,.3) 38%,transparent 68%)!important;
+  opacity:.12;
+}
+.ambient-two{
+  background:radial-gradient(circle,rgba(139,124,255,.62),rgba(76,201,240,.2) 40%,transparent 70%)!important;
+}
+.posts-hero:before{
+  background:
+    radial-gradient(ellipse at 43% 48%,rgba(76,201,240,.17),transparent 55%),
+    radial-gradient(ellipse at 18% 22%,rgba(139,124,255,.15),transparent 43%)!important;
+}
+.posts-hero:after{
+  border-color:rgba(121,174,255,.14)!important;
+  box-shadow:0 0 90px rgba(76,201,240,.06),inset 0 0 75px rgba(139,124,255,.05)!important;
+}
+.hero-title,.hero-line>span{
+  text-shadow:0 0 24px rgba(120,221,255,.15),0 12px 32px rgba(139,124,255,.1)!important;
+}
+.hero-period,.hero-index strong{
+  color:#9DDFFF!important;
+  text-shadow:0 0 18px rgba(120,221,255,.5),0 0 42px rgba(139,124,255,.28)!important;
+}
+.posts-hero .eyebrow i,.hero-bottomline b{
+  color:#9DDFFF!important;
+  text-shadow:0 0 12px rgba(120,221,255,.65)!important;
+}
+.mesh-wire{stroke:url(#mesh-stroke)!important}
+.mesh-shards{fill:rgba(111,158,255,.06)!important;stroke:rgba(133,184,255,.34)!important}
+.mesh-points{fill:#C9EEFF!important;filter:drop-shadow(0 0 8px rgba(120,221,255,.95))!important}
+.hero-shard{
+  border-color:rgba(137,179,255,.38)!important;
+  background:linear-gradient(145deg,rgba(87,171,255,.13),rgba(154,116,255,.04))!important;
+  filter:drop-shadow(0 0 18px rgba(120,160,255,.14))!important;
+}

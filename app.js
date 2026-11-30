@@ -337,10 +337,10 @@
 
   bookTrack.addEventListener("click", event => {
     if (suppressBookClick) {
-      suppressBookClick = false;
       event.preventDefault();
       return;
     }
+    if (event.detail !== 0) return;
     const card = event.target instanceof Element ? event.target.closest("[data-book-index]") : null;
     if (!card) return;
     const index = Number(card.dataset.bookIndex);
@@ -364,12 +364,16 @@
 
   bookStage.addEventListener("pointerdown", event => {
     if (event.button !== 0 && event.pointerType === "mouse") return;
-    dragState = { x: event.clientX, id: event.pointerId };
+    const pressedCard = event.target instanceof Element ? event.target.closest("[data-book-index]") : null;
+    dragState = {
+      x: event.clientX,
+      id: event.pointerId,
+      bookIndex: pressedCard ? Number(pressedCard.dataset.bookIndex) : null
+    };
     dragOffset = 0;
     bookStage.classList.add("is-dragging");
     bookTrack.classList.add("is-dragging");
-    const captureTarget = event.target instanceof Element && typeof event.target.setPointerCapture === "function" ? event.target : bookStage;
-    captureTarget.setPointerCapture(event.pointerId);
+    bookStage.setPointerCapture(event.pointerId);
   });
 
   bookStage.addEventListener("pointermove", event => {
@@ -383,6 +387,7 @@
 
   const finishBookDrag = event => {
     if (!dragState || (event && dragState.id !== event.pointerId)) return;
+    const state = dragState;
     const delta = dragOffset;
     if (Math.abs(delta) > 45) {
       setBookIndex(activeBookIndex + (delta < 0 ? 1 : -1));
@@ -391,6 +396,12 @@
     } else {
       dragOffset = 0;
       updateBookCarousel();
+      if (event?.type === "pointerup" && state.bookIndex !== null && books[state.bookIndex]) {
+        setBookIndex(state.bookIndex);
+        suppressBookClick = true;
+        openBookModal(books[state.bookIndex].id);
+        window.setTimeout(() => { suppressBookClick = false; }, 260);
+      }
     }
     dragState = null;
     bookStage.classList.remove("is-dragging");
