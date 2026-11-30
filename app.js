@@ -376,30 +376,30 @@
     }
   });
 
-  bookStage.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-    const pressedCard = event.target instanceof Element ? event.target.closest("[data-book-index]") : null;
+  let wheelRemainder = 0;
+  let wheelResetToken = 0;
+
+  const beginBookDrag = (x, y, id, type, target) => {
+    const pressedCard = target instanceof Element ? target.closest("[data-book-index]") : null;
     dragState = {
-      x: event.clientX,
-      y: event.clientY,
-      id: event.pointerId,
+      x,
+      y,
+      id,
+      type,
       bookIndex: pressedCard ? Number(pressedCard.dataset.bookIndex) : null,
       startIndex: activeBookIndex,
       isDragging: false
     };
     dragOffset = 0;
-    if (typeof bookStage.setPointerCapture === "function") {
-      bookStage.setPointerCapture(event.pointerId);
-    }
-  });
+  };
 
-  window.addEventListener("pointermove", event => {
-    if (!dragState || dragState.id !== event.pointerId) return;
-    const deltaX = event.clientX - dragState.x;
-    const deltaY = event.clientY - dragState.y;
+  const moveBookDrag = (event, x, y) => {
+    if (!dragState) return;
+    const deltaX = x - dragState.x;
+    const deltaY = y - dragState.y;
 
     if (!dragState.isDragging) {
-      const horizontalIntent = Math.abs(deltaX) > 7 && Math.abs(deltaX) > Math.abs(deltaY) * 1.12;
+      const horizontalIntent = Math.abs(deltaX) > 6 && Math.abs(deltaX) > Math.abs(deltaY) * 1.08;
       if (!horizontalIntent) return;
       dragState.isDragging = true;
       bookStage.classList.add("is-dragging");
@@ -411,21 +411,22 @@
     const gap = parseFloat(bookTrack.style.getPropertyValue("--book-gap")) || 30;
     const offset = bookStage.clientWidth / 2 - (dragState.startIndex * (width + gap) + width / 2) + dragOffset;
     bookTrack.style.transform = "translate3d(" + offset + "px,0,0)";
-    if (event.cancelable && event.pointerType === "mouse") event.preventDefault();
-  }, { passive: false });
 
-  const finishBookDrag = event => {
-    if (!dragState || (event && dragState.id !== event.pointerId)) return;
+    if (event.cancelable && dragState.type === "touch") event.preventDefault();
+  };
+
+  const finishBookDrag = (event, cancelled = false) => {
+    if (!dragState) return;
     const state = dragState;
 
-    if (event?.type === "pointerup" && state.isDragging) {
+    if (!cancelled && state.isDragging) {
       const width = parseFloat(bookTrack.style.getPropertyValue("--book-width")) || 250;
       const gap = parseFloat(bookTrack.style.getPropertyValue("--book-gap")) || 30;
       const pitch = width + gap;
       let steps = Math.round(-dragOffset / pitch);
-      if (Math.abs(dragOffset) > 38 && steps === 0) steps = dragOffset < 0 ? 1 : -1;
+      if (Math.abs(dragOffset) > 34 && steps === 0) steps = dragOffset < 0 ? 1 : -1;
       setBookIndex(state.startIndex + steps);
-    } else if (event?.type === "pointerup" && state.bookIndex !== null && books[state.bookIndex]) {
+    } else if (!cancelled && state.bookIndex !== null && books[state.bookIndex]) {
       setBookIndex(state.bookIndex);
       suppressBookClick = true;
       openBookModal(books[state.bookIndex].id);
@@ -440,9 +441,70 @@
     bookTrack.classList.remove("is-dragging");
   };
 
-  bookStage.addEventListener("pointerup", finishBookDrag);
-  bookStage.addEventListener("pointercancel", finishBookDrag);
-  bookStage.addEventListener("lostpointercapture", finishBookDrag);
+  bookStage.addEventListener("mousedown", event => {
+    if (event.button !== 0) return;
+    beginBookDrag(event.clientX, event.clientY, "mouse", "mouse", event.target);
+  });
+
+  window.addEventListener("mousemove", event => {
+    if (!dragState || dragState.type !== "mouse") return;
+    moveBookDrag(event, event.clientX, event.clientY);
+    if (dragState?.isDragging && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener("mouseup", event => {
+    if (!dragState || dragState.type !== "mouse") return;
+    finishBookDrag(event);
+  });
+
+  bookStage.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    beginBookDrag(touch.clientX, touch.clientY, touch.identifier, "touch", event.target);
+  }, { passive: true });
+
+  window.addEventListener("touchmove", event => {
+    if (!dragState || dragState.type !== "touch") return;
+    const touch = Array.from(event.touches).find(item => item.identifier === dragState.id);
+    if (!touch) return;
+    moveBookDrag(event, touch.clientX, touch.clientY);
+  }, { passive: false });
+
+  window.addEventListener("touchend", event => {
+    if (!dragState || dragState.type !== "touch") return;
+    const ended = Array.from(event.changedTouches).some(item => item.identifier === dragState.id);
+    if (ended) finishBookDrag(event);
+  }, { passive: true });
+
+  window.addEventListener("touchcancel", event => {
+    if (!dragState || dragState.type !== "touch") return;
+    const cancelled = Array.from(event.changedTouches).some(item => item.identifier === dragState.id);
+    if (cancelled) finishBookDrag(event, true);
+  }, { passive: true });
+
+  bookStage.addEventListener("wheel", event => {
+    let horizontalDelta = 0;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.08) {
+      horizontalDelta = event.deltaX;
+    } else if (event.shiftKey) {
+      horizontalDelta = event.deltaY;
+    }
+    if (Math.abs(horizontalDelta) < 2) return;
+
+    event.preventDefault();
+    wheelRemainder += horizontalDelta;
+    while (Math.abs(wheelRemainder) >= 68) {
+      const direction = wheelRemainder > 0 ? 1 : -1;
+      setBookIndex(activeBookIndex + direction);
+      wheelRemainder -= direction * 68;
+    }
+
+    const token = ++wheelResetToken;
+    window.setTimeout(() => {
+      if (token === wheelResetToken) wheelRemainder = 0;
+    }, 180);
+  }, { passive: false });
+
   bookTrack.addEventListener("pointermove", event => {
     const card = event.target.closest(".book-card");
     if (!card || dragState) return;
