@@ -62,16 +62,29 @@
     }
   };
 
+  let depthObserver = null;
+  if ("IntersectionObserver" in window) {
+    depthObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in-depth");
+        depthObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }
+
   const animateReveals = root => {
-    if (!motion || !ScrollTrigger || !root) return;
-    const items = $$(".essay-card, .book-slide, .author-note-card", root)
-      .filter(item => item.dataset.revealReady !== "true");
-    items.forEach(item => { item.dataset.revealReady = "true"; });
-    if (items.length) gsap.fromTo(items, { opacity: 0, y: 22 }, {
-      opacity: 1, y: 0, duration: .72, stagger: .055, ease: "power3.out", clearProps: "opacity,transform",
-      scrollTrigger: { trigger: items[0], start: "top 90%", once: true }
+    if (!root) return;
+    const items = $$(".posts-heading, .post-toolbar, .essay-card, .view-intro, .author-note-card, .book-carousel, .carousel-caption, .book-interaction-hint", root);
+    items.forEach((item, index) => {
+      if (item.dataset.depthReady === "true") return;
+      item.dataset.depthReady = "true";
+      item.classList.add("depth-entry");
+      item.style.setProperty("--depth-delay", (index % 4) * 65 + "ms");
+      if (depthObserver) depthObserver.observe(item);
+      else item.classList.add("is-in-depth");
     });
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    if (ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
   };
 
   const switchView = (target, options = {}) => {
@@ -109,8 +122,9 @@
     requestAnimationFrame(() => {
       moveNavIndicator();
       animateReveals(incoming);
+      updateScrollCompanion();
       if (name === "books") requestAnimationFrame(updateBookCarousel);
-      if (name === "posts") { animateHero(); updateHeroScroll(); }
+      if (name === "posts") animateHero();
       if (ScrollTrigger) ScrollTrigger.refresh();
     });
   };
@@ -466,58 +480,37 @@
     if (!heroTitle) return;
   };
 
-  const hero = $("#posts-hero");
-  const heroScene = $("#hero-3d-scene");
-  const heroBookWrap = $("#journal-book-wrap");
-  const heroBook = $("#journal-book");
-  const heroCover = $("#journal-front-cover");
-  const heroPages = $("#journal-pages");
-  const heroCopy = $(".hero-copy");
-  const heroGrid = $(".hero-scene-grid", heroScene);
-  const heroTags = $$(".hero-float-label", heroScene);
-  let heroScrollFrame = 0;
+  const scrollCompanion = $("#scroll-companion");
+  const scrollProgressFill = $("#scroll-progress-fill");
+  const scrollPercent = $("#scroll-percent");
+  const scrollViewLabel = $("#scroll-view-label");
+  let scrollCompanionFrame = 0;
 
-  const updateHeroScroll = () => {
-    if (!hero || !heroBook || !heroCover || !heroCopy || activeView !== "posts") return;
-    if (heroScrollFrame) return;
-    heroScrollFrame = requestAnimationFrame(() => {
-      heroScrollFrame = 0;
-      if (activeView !== "posts") return;
-      const bounds = hero.getBoundingClientRect();
-      const progress = reduced ? 0 : Math.min(1, Math.max(0, -bounds.top / Math.max(bounds.height, 1)));
-      const coverRotation = -7 - progress * 132;
-      const bookScale = 1 - progress * .055;
-      heroCover.style.transform = "rotateY(" + coverRotation + "deg) translateZ(15px)";
-      heroBook.style.transform = "rotateX(" + (10 - progress * 4) + "deg) rotateY(" + (-25 + progress * 13) + "deg) rotateZ(" + (-4 + progress * 3) + "deg) translateY(" + (-34 * progress) + "px) scale(" + bookScale + ")";
-      if (heroPages) heroPages.style.transform = "translateZ(1px) rotateY(" + (-progress * 3) + "deg)";
-      heroCopy.style.transform = "translate3d(0," + (-progress * 56) + "px,0)";
-      heroCopy.style.opacity = String(1 - progress * .24);
-      if (heroGrid) heroGrid.style.transform = "rotateX(68deg) rotateZ(-24deg) translate3d(0," + (progress * 64) + "px," + (-progress * 46) + "px) scale(" + (1 + progress * .12) + ")";
-      heroTags.forEach((tag, index) => {
-        const direction = index % 2 ? 1 : -1;
-        tag.style.transform = "translate3d(" + (direction * progress * (index + 1) * 22) + "px," + (-progress * (index + 1) * 34) + "px,0) rotate(" + (direction * progress * 8) + "deg)";
-        tag.style.opacity = String(1 - progress * .28);
-      });
-      if (heroScene) heroScene.style.setProperty("--scroll-progress", String(progress));
+  const updateScrollCompanion = () => {
+    if (!scrollCompanion || scrollCompanionFrame) return;
+    scrollCompanionFrame = requestAnimationFrame(() => {
+      scrollCompanionFrame = 0;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollRange = Math.max(0, documentHeight - window.innerHeight);
+      const progress = reduced || scrollRange === 0
+        ? 0
+        : Math.min(1, Math.max(0, window.scrollY / scrollRange));
+      const travel = Math.max(0, window.innerHeight * 0.68);
+      const rotation = progress * 540;
+
+      scrollCompanion.style.setProperty("--scroll-travel", (travel * progress) + "px");
+      scrollCompanion.style.setProperty("--scroll-progress", String(progress));
+      scrollCompanion.style.setProperty("--cube-rotate-x", (24 + rotation * 0.72) + "deg");
+      scrollCompanion.style.setProperty("--cube-rotate-y", (-35 + rotation) + "deg");
+      scrollCompanion.style.setProperty("--cube-rotate-z", (rotation * 0.42) + "deg");
+      if (scrollProgressFill) scrollProgressFill.style.transform = "scaleY(" + progress + ")";
+      if (scrollPercent) scrollPercent.textContent = String(Math.round(progress * 100)).padStart(2, "0");
+      if (scrollViewLabel) scrollViewLabel.textContent = "/ " + activeView.toUpperCase();
     });
   };
 
-  if (hero && heroScene && heroBookWrap) {
-    hero.addEventListener("pointermove", event => {
-      if (reduced || event.pointerType === "touch") return;
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      heroBookWrap.style.setProperty("--pointer-tilt-x", (-y * 5) + "deg");
-      heroBookWrap.style.setProperty("--pointer-tilt-y", (x * 7) + "deg");
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => {
-      heroBookWrap.style.setProperty("--pointer-tilt-x", "0deg");
-      heroBookWrap.style.setProperty("--pointer-tilt-y", "0deg");
-    });
-    window.addEventListener("scroll", updateHeroScroll, { passive: true });
-    window.addEventListener("resize", updateHeroScroll, { passive: true });
-  }
+  window.addEventListener("scroll", updateScrollCompanion, { passive: true });
+  window.addEventListener("resize", updateScrollCompanion, { passive: true });
 
   $$(".filter-button, .reader-return").forEach(element => {
     element.addEventListener("pointermove", event => {
@@ -571,16 +564,17 @@
   requestAnimationFrame(() => {
     moveNavIndicator();
     moveFilterIndicator();
-    if (activeView === "posts") { animateHero(); updateHeroScroll(); }
+    if (activeView === "posts") animateHero();
     if (activeView === "books") updateBookCarousel();
     animateReveals(views.get(activeView));
+    updateScrollCompanion();
     if (ScrollTrigger) ScrollTrigger.refresh();
   });
   window.addEventListener("resize", () => {
     moveNavIndicator();
     moveFilterIndicator();
     updateBookCarousel();
-    updateHeroScroll();
+    updateScrollCompanion();
   }, { passive: true });
 
 })();
