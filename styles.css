@@ -452,3 +452,40 @@ main{min-height:calc(100vh - 140px)}
 @media(max-width:980px){.scroll-companion{right:1.8vw;scale:.86}.scroll-progress-rail{right:calc(1.8vw + 49px)}}
 @media(max-width:700px){.posts-hero{min-height:auto;padding:104px 0 66px}.hero-copy{max-width:100%!important}.scroll-companion{top:10vh;right:2px;scale:.62;opacity:.48}.scroll-progress-rail{right:35px;top:12vh;height:70vh;opacity:.48}.depth-entry{transform:perspective(900px) translate3d(0,24px,-35px) rotateX(4deg) scale(.99)}.depth-entry.is-in-depth{transform:perspective(900px) translate3d(0,0,0) rotateX(0deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.scroll-companion-aura,.scroll-companion-orbit{animation:none!important}.depth-entry{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Mobile-first book shelf sizing and touch-friendly carousel */
+.book-carousel{width:100%;min-width:0}
+.book-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book-track,.book-card,.book-cover{-webkit-user-select:none;user-select:none}
+.book-card{-webkit-user-drag:none}
+.book-stage.is-dragging{cursor:grabbing}
+@media(max-width:700px){
+  .books-page{width:calc(100% - 32px);max-width:560px;padding-bottom:48px}
+  .books-intro{padding-top:78px;padding-bottom:16px}
+  .books-intro h1{font-size:clamp(2.75rem,11.5vw,4.2rem);overflow-wrap:anywhere}
+  .books-intro>p:not(.eyebrow):not(.note-welcome){font-size:14px;line-height:1.75}
+  .books-intro .view-meta{display:grid;grid-template-columns:1fr;gap:7px;margin-top:22px;padding:12px 0;font-size:8px;letter-spacing:.08em}
+  .books-intro .view-meta span{min-width:0;overflow-wrap:anywhere}
+  .book-carousel{margin-top:10px}
+  .book-stage{height:clamp(305px,88vw,350px);perspective:1100px;perspective-origin:50% 43%}
+  .book-slide{height:clamp(250px,70vw,280px)}
+  .carousel-control{top:43%;width:33px;height:33px;font-size:20px}
+  .carousel-prev{left:1px}
+  .carousel-next{right:1px}
+  .carousel-caption{width:calc(100% - 54px);max-width:480px;gap:7px;margin-top:2px;font-size:7px;letter-spacing:.045em}
+  .carousel-caption>span:last-child{max-width:44%}
+  .book-interaction-hint{width:100%;max-width:330px;margin:20px auto 0;padding:0 7px;font-size:7px;letter-spacing:.08em;line-height:1.7}
+  .book-cover{padding:18px 12px 15px 21px}
+  .book-cover-title{font-size:clamp(18px,5.1vw,22px);overflow-wrap:anywhere}
+  .book-cover-author{margin-top:10px;font-size:9px}
+  .book-cover-mark{right:12px;bottom:62px;width:54px;height:54px}
+}
+@media(max-width:390px){
+  .books-page{width:calc(100% - 28px)}
+  .books-intro h1{font-size:clamp(2.55rem,11vw,3.6rem)}
+  .book-stage{height:310px}
+  .book-slide{height:245px}
+  .carousel-control{width:30px;height:30px}
+  .carousel-caption{width:calc(100% - 46px);gap:5px;font-size:6.5px}
+  .book-interaction-hint{font-size:6.5px;letter-spacing:.055em}
+}

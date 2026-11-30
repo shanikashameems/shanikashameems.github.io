@@ -284,7 +284,7 @@
   const updateBookCarousel = () => {
     if (!bookStage || !bookTrack || !books.length) return;
     activeBookIndex = Math.max(0, Math.min(books.length - 1, activeBookIndex));
-    const width = window.innerWidth <= 380 ? 212 : window.innerWidth <= 680 ? 226 : window.innerWidth <= 900 ? 232 : 250;
+    const width = window.innerWidth <= 380 ? 184 : window.innerWidth <= 680 ? 198 : window.innerWidth <= 900 ? 226 : 250;
     const gap = window.innerWidth <= 680 ? 22 : 30;
     bookTrack.style.setProperty("--book-width", width + "px");
     bookTrack.style.setProperty("--book-gap", gap + "px");
@@ -377,46 +377,64 @@
   });
 
   bookStage.addEventListener("pointerdown", event => {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
     const pressedCard = event.target instanceof Element ? event.target.closest("[data-book-index]") : null;
     dragState = {
       x: event.clientX,
+      y: event.clientY,
       id: event.pointerId,
-      bookIndex: pressedCard ? Number(pressedCard.dataset.bookIndex) : null
+      bookIndex: pressedCard ? Number(pressedCard.dataset.bookIndex) : null,
+      startIndex: activeBookIndex,
+      isDragging: false
     };
     dragOffset = 0;
-    bookStage.classList.add("is-dragging");
-    bookTrack.classList.add("is-dragging");
-    bookStage.setPointerCapture(event.pointerId);
+    if (typeof bookStage.setPointerCapture === "function") {
+      bookStage.setPointerCapture(event.pointerId);
+    }
   });
 
-  bookStage.addEventListener("pointermove", event => {
+  window.addEventListener("pointermove", event => {
     if (!dragState || dragState.id !== event.pointerId) return;
-    dragOffset = event.clientX - dragState.x;
+    const deltaX = event.clientX - dragState.x;
+    const deltaY = event.clientY - dragState.y;
+
+    if (!dragState.isDragging) {
+      const horizontalIntent = Math.abs(deltaX) > 7 && Math.abs(deltaX) > Math.abs(deltaY) * 1.12;
+      if (!horizontalIntent) return;
+      dragState.isDragging = true;
+      bookStage.classList.add("is-dragging");
+      bookTrack.classList.add("is-dragging");
+    }
+
+    dragOffset = deltaX;
     const width = parseFloat(bookTrack.style.getPropertyValue("--book-width")) || 250;
     const gap = parseFloat(bookTrack.style.getPropertyValue("--book-gap")) || 30;
-    const offset = bookStage.clientWidth / 2 - (activeBookIndex * (width + gap) + width / 2) + dragOffset;
+    const offset = bookStage.clientWidth / 2 - (dragState.startIndex * (width + gap) + width / 2) + dragOffset;
     bookTrack.style.transform = "translate3d(" + offset + "px,0,0)";
-  });
+    if (event.cancelable && event.pointerType === "mouse") event.preventDefault();
+  }, { passive: false });
 
   const finishBookDrag = event => {
     if (!dragState || (event && dragState.id !== event.pointerId)) return;
     const state = dragState;
-    const delta = dragOffset;
-    if (Math.abs(delta) > 45) {
-      setBookIndex(activeBookIndex + (delta < 0 ? 1 : -1));
+
+    if (event?.type === "pointerup" && state.isDragging) {
+      const width = parseFloat(bookTrack.style.getPropertyValue("--book-width")) || 250;
+      const gap = parseFloat(bookTrack.style.getPropertyValue("--book-gap")) || 30;
+      const pitch = width + gap;
+      let steps = Math.round(-dragOffset / pitch);
+      if (Math.abs(dragOffset) > 38 && steps === 0) steps = dragOffset < 0 ? 1 : -1;
+      setBookIndex(state.startIndex + steps);
+    } else if (event?.type === "pointerup" && state.bookIndex !== null && books[state.bookIndex]) {
+      setBookIndex(state.bookIndex);
       suppressBookClick = true;
+      openBookModal(books[state.bookIndex].id);
       window.setTimeout(() => { suppressBookClick = false; }, 260);
     } else {
       dragOffset = 0;
       updateBookCarousel();
-      if (event?.type === "pointerup" && state.bookIndex !== null && books[state.bookIndex]) {
-        setBookIndex(state.bookIndex);
-        suppressBookClick = true;
-        openBookModal(books[state.bookIndex].id);
-        window.setTimeout(() => { suppressBookClick = false; }, 260);
-      }
     }
+
     dragState = null;
     bookStage.classList.remove("is-dragging");
     bookTrack.classList.remove("is-dragging");
