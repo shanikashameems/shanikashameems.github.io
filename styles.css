@@ -1602,3 +1602,36 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
       0 0 38px rgba(156,255,30,.38)!important;
   }
 }
+
+
+/* Click-reactive hero letters: each character has its own tactile 3D pop. */
+#posts-hero #posts-title .hero-letter{
+  display:inline-block!important;
+  position:relative!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  transform-origin:50% 85%!important;
+  transition:transform .32s cubic-bezier(.2,1.65,.35,1),color .2s ease,text-shadow .25s ease,filter .25s ease!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  will-change:transform;
+  border-radius:.08em;
+}
+#posts-hero #posts-title .hero-letter:hover{
+  transform:translate3d(0,-.09em,8px) scale(1.08)!important;
+  text-shadow:0 4px 0 rgba(0,0,0,.45),0 0 18px rgba(156,255,30,.42)!important;
+}
+#posts-hero #posts-title .hero-letter.is-letter-active{
+  z-index:3!important;
+  color:#baff58!important;
+  -webkit-text-fill-color:#baff58!important;
+  transform:perspective(500px) translate3d(0,-.22em,34px) rotateX(-12deg) rotateY(8deg) scale(1.32)!important;
+  text-shadow:0 2px 0 #548b18,0 5px 0 #31540e,0 12px 22px rgba(0,0,0,.7),0 0 26px rgba(156,255,30,.72)!important;
+  filter:drop-shadow(0 0 12px rgba(156,255,30,.4));
+}
+#posts-hero #posts-title .hero-letter:focus-visible{
+  outline:2px solid #9cff1e!important;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  #posts-hero #posts-title .hero-letter{transition:none!important}
+}
