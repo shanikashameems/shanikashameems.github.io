@@ -775,3 +775,68 @@ main,#view-stage,.site-footer{position:relative;z-index:1}
 @media(max-width:980px){.doom-reactor .orbital-mark{width:min(29vw,270px)}}
 @media(max-width:700px){.doom-reactor{display:none}}
 @media(prefers-reduced-motion:reduce){.doom-reactor .orbital-mark:after,.doom-reactor .orbital-core{animation:none!important}}
+
+
+/* HERO READABILITY FIX / 2026-12-29
+   Keep the cinematic identity while preventing the oversized name from clipping. */
+.posts-hero{
+  grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr)!important;
+  gap:clamp(24px,4vw,64px);
+  overflow:visible!important;
+}
+.hero-copy{width:100%;max-width:100%!important;min-width:0}
+.hero-title{
+  width:100%;max-width:100%;
+  margin:clamp(24px,3vw,42px) 0 24px;
+  font-size:clamp(4.1rem,7.45vw,7.55rem)!important;
+  line-height:.98!important;
+  letter-spacing:-.075em!important;
+  overflow:visible!important;
+}
+.hero-line{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  overflow:visible!important;
+  padding:0 .08em .08em 0;
+  white-space:nowrap;
+}
+.hero-line>span{
+  display:inline-block;
+  white-space:nowrap;
+  line-height:1.02;
+}
+.hero-char{
+  font-size:inherit;
+  line-height:inherit;
+  vertical-align:baseline;
+}
+.hero-description{max-width:610px}
+.hero-aside.doom-reactor{
+  display:flex!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  align-items:center;
+  justify-content:center;
+  padding:20px 0 10px!important;
+}
+.doom-reactor .orbital-mark{width:min(31vw,360px)!important}
+.doom-reactor .hero-index,.doom-reactor>p{width:min(300px,100%);text-align:left}
+@media(max-width:1100px) and (min-width:701px){
+  .posts-hero{grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr)!important;gap:20px}
+  .hero-title{font-size:clamp(4rem,7.2vw,6.2rem)!important}
+  .doom-reactor .orbital-mark{width:min(30vw,285px)!important}
+}
+@media(max-width:700px){
+  .posts-hero{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:82px 0 58px}
+  .hero-title{font-size:clamp(3.5rem,12.5vw,5.6rem)!important;line-height:1!important;letter-spacing:-.075em!important}
+  .hero-line{max-width:100%;white-space:nowrap}
+  .hero-aside.doom-reactor{display:none!important}
+}
+@media(max-width:390px){
+  .hero-title{font-size:clamp(3.1rem,12vw,4.1rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-char{opacity:1!important;transform:none!important;filter:none!important}
+}
