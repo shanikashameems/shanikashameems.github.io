@@ -1564,7 +1564,11 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 }
 .view-posts.is-active #posts-title.hero-name-title:hover{
   animation-play-state:paused!important;
-  transform:perspective(760px) rotateX(10deg) rotateY(-12deg) translate3d(0,-9px,42px)!important;
+  cursor:grab!important;
+}
+.view-posts.is-active #posts-title.hero-name-title.is-cursor-tilting{
+  animation-play-state:paused!important;
+  cursor:grabbing!important;
 }
 @media(max-width:700px){
   .view-posts.is-active #posts-title.hero-name-title{font-size:clamp(34px,10.4vw,66px)!important;letter-spacing:-.06em!important}
