@@ -1484,3 +1484,91 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
  .view-posts.is-active .hero-name-title{animation:none!important;transform:none!important}
  .view-posts.is-active .hero-name-title .hero-name-line{transform:none!important}
 }
+
+
+/* ROBOTIC 3D HERO NAME — final override */
+.view-posts.is-active #posts-title.hero-name-title{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:.035em!important;
+  width:max-content!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  font-family:"Orbitron", "Space Grotesk", sans-serif!important;
+  font-size:clamp(42px,7.6vw,112px)!important;
+  font-weight:800!important;
+  line-height:1.08!important;
+  letter-spacing:-.055em!important;
+  text-transform:uppercase!important;
+  perspective:900px!important;
+  transform-style:preserve-3d!important;
+  transform-origin:20% 50%!important;
+  animation:robotic-name-flight 5.4s cubic-bezier(.45,0,.55,1) infinite!important;
+  will-change:transform,filter!important;
+  filter:drop-shadow(0 22px 25px rgba(0,0,0,.42))!important;
+}
+.view-posts.is-active #posts-title.hero-name-title .hero-name-line{
+  display:block!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:100%!important;
+  overflow:visible!important;
+  font-family:"Orbitron","Space Grotesk",sans-serif!important;
+  font-size:inherit!important;
+  font-weight:800!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  transform:translateZ(34px)!important;
+  transform-style:preserve-3d!important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.45),
+    0 2px 0 #aeb8ae,
+    0 3px 0 #879187,
+    0 4px 0 #667166,
+    0 5px 0 #4d584d,
+    0 6px 0 #354035,
+    0 7px 0 #263026,
+    0 8px 0 #182218,
+    0 9px 0 #101810,
+    0 11px 2px rgba(0,0,0,.55),
+    0 17px 22px rgba(0,0,0,.5),
+    0 0 32px rgba(156,255,30,.22)!important;
+}
+.view-posts.is-active #posts-title .hero-name-primary{
+  color:#f8fff5!important;
+  -webkit-text-fill-color:#f8fff5!important;
+}
+.view-posts.is-active #posts-title .hero-name-secondary{
+  color:#9CFF1E!important;
+  -webkit-text-fill-color:#9CFF1E!important;
+  text-shadow:
+    0 1px 0 #e2ffb8,
+    0 2px 0 #a2d65b,
+    0 3px 0 #7eaf3d,
+    0 4px 0 #5d852b,
+    0 5px 0 #42611e,
+    0 6px 0 #2c4215,
+    0 7px 0 #1b2b0c,
+    0 8px 0 #101a08,
+    0 10px 2px rgba(0,0,0,.6),
+    0 17px 24px rgba(0,0,0,.52),
+    0 0 34px rgba(156,255,30,.34)!important;
+}
+@keyframes robotic-name-flight{
+  0%,100%{transform:perspective(900px) rotateX(-2deg) rotateY(-7deg) rotateZ(-.5deg) translate3d(0,0,0);filter:drop-shadow(0 20px 24px rgba(0,0,0,.38))}
+  25%{transform:perspective(900px) rotateX(7deg) rotateY(5deg) rotateZ(.7deg) translate3d(5px,-11px,28px);filter:drop-shadow(0 32px 34px rgba(0,255,65,.16))}
+  50%{transform:perspective(900px) rotateX(-5deg) rotateY(9deg) rotateZ(-.3deg) translate3d(0,2px,12px);filter:drop-shadow(0 25px 30px rgba(0,0,0,.5))}
+  75%{transform:perspective(900px) rotateX(5deg) rotateY(-4deg) rotateZ(.5deg) translate3d(-5px,-8px,24px);filter:drop-shadow(0 30px 34px rgba(0,255,65,.13))}
+}
+.view-posts.is-active #posts-title.hero-name-title:hover{
+  animation-play-state:paused!important;
+  transform:perspective(760px) rotateX(10deg) rotateY(-12deg) translate3d(0,-9px,42px)!important;
+}
+@media(max-width:700px){
+  .view-posts.is-active #posts-title.hero-name-title{font-size:clamp(34px,10.4vw,66px)!important;letter-spacing:-.06em!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .view-posts.is-active #posts-title.hero-name-title{animation:none!important;transform:none!important}
+}
