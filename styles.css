@@ -1652,3 +1652,40 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 .view-posts.is-active #posts-title.hero-name-title:hover{animation:none!important}
 @media(max-width:700px){.saturn-companion{right:12px!important;top:auto!important;bottom:84px!important;width:112px!important;opacity:.92!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.saturn-ring{animation:none}#posts-title .hero-name-line.is-typing::after{animation:none}}
+
+
+/* NEON SATURN: shift left and give its orbital band a true 3D revolution. */
+.saturn-companion{
+  right:clamp(100px,10vw,170px)!important;
+  width:clamp(170px,19vw,244px)!important;
+}
+.saturn-planet{
+  background:
+    radial-gradient(ellipse at 31% 24%,rgba(245,255,225,.98) 0 4%,transparent 22%),
+    repeating-linear-gradient(0deg,transparent 0 9%,rgba(14,75,12,.34) 10% 13%,rgba(190,255,100,.24) 15% 18%,transparent 21% 28%),
+    radial-gradient(circle at 34% 30%,#e5ffb0 0,#a8f542 34%,#58bd18 66%,#1d5d0c 100%)!important;
+  box-shadow:inset -13px -8px 18px rgba(5,28,4,.55),inset 5px 3px 12px rgba(239,255,207,.52),0 0 28px rgba(156,255,30,.36),0 0 70px rgba(156,255,30,.18)!important;
+}
+.saturn-ring{
+  border-color:rgba(190,255,110,.92)!important;
+  border-left-color:rgba(74,160,20,.95)!important;
+  border-right-color:rgba(226,255,180,.98)!important;
+  box-shadow:0 0 12px rgba(156,255,30,.42),inset 0 0 7px rgba(28,82,8,.7)!important;
+  transform-style:preserve-3d!important;
+  animation:saturn-ring-revolve 6.5s linear infinite!important;
+}
+.saturn-orbit{border-color:rgba(156,255,30,.26)!important}
+.saturn-orbit-front{border-color:rgba(190,255,110,.58)!important}
+@keyframes saturn-ring-revolve{
+  0%{transform:rotate(-22deg) rotateY(0deg) scaleY(.78)}
+  25%{transform:rotate(-22deg) rotateY(90deg) scaleY(.52)}
+  50%{transform:rotate(-22deg) rotateY(180deg) scaleY(.78)}
+  75%{transform:rotate(-22deg) rotateY(270deg) scaleY(1)}
+  100%{transform:rotate(-22deg) rotateY(360deg) scaleY(.78)}
+}
+@media(max-width:700px){
+  .saturn-companion{right:74px!important;bottom:84px!important;width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .saturn-ring{animation:none!important}
+}

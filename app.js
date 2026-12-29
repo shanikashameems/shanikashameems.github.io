@@ -534,11 +534,17 @@
     if (event.target === bookDialog) closeBookModal();
   });
 
-  // Type the hero name once on page load.
+  // Start the hero typewriter only after the preloader has fully left the screen.
   const heroName = $("#posts-title");
-  if (heroName && !reduced) {
-    const lines = $$(".hero-name-line", heroName);
+  const startHeroTypewriter = () => {
+    if (!heroName || heroName.dataset.typewriterStarted === "true") return;
+    heroName.dataset.typewriterStarted = "true";
+    const lines = $(".hero-name-line", heroName);
     const fullText = lines.map(line => line.textContent);
+    if (reduced) {
+      heroName.classList.add("is-typed");
+      return;
+    }
     lines.forEach(line => { line.textContent = ""; line.classList.add("is-typing"); });
     let lineIndex = 0;
     let charIndex = 0;
@@ -558,10 +564,10 @@
         heroName.classList.add("is-typed");
       }
     };
-    window.setTimeout(typeNext, 420);
-  } else if (heroName) {
-    heroName.classList.add("is-typed");
-  }
+    window.setTimeout(typeNext, 260);
+  };
+  window.addEventListener("archive:ready", startHeroTypewriter, { once: true });
+  if (!$("#preloader") || document.body.classList.contains("loader-finished")) startHeroTypewriter();
 
   const animateHero = () => {
     const heroCopy = $(".hero-copy");

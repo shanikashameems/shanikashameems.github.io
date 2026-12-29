@@ -15,12 +15,12 @@
     if (progress) progress.style.width = "100%";
     preloader.classList.add("is-leaving");
 
-    // Trigger the homepage typewriter after the curtain and visibility transition finish.
+    // Signal the homepage only after the preloader has completely exited.
     window.setTimeout(() => {
       document.body.classList.add("loader-finished");
-    }, 1220);
-
-    window.setTimeout(() => preloader.remove(), 1450);
+      preloader.remove();
+      window.dispatchEvent(new Event("archive:ready"));
+    }, 1450);
   };
 
   const requestExit = () => {
