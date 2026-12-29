@@ -545,12 +545,12 @@
       const rotateY = nx * 28;
       const rotateX = -ny * 22;
       heroName.style.animationPlayState = "paused";
-      heroName.style.transform = "perspective(760px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translate3d(" + (nx * 10).toFixed(1) + "px," + (ny * 9).toFixed(1) + "px,42px)";
+      heroName.style.setProperty("transform", "perspective(760px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translate3d(" + (nx * 10).toFixed(1) + "px," + (ny * 9).toFixed(1) + "px,42px)", "important");
       heroName.style.filter = "drop-shadow(" + (-nx * 18).toFixed(1) + "px " + (18 + ny * 12).toFixed(1) + "px 30px rgba(156,255,30,.24))";
       heroName.classList.add("is-cursor-tilting");
     });
     heroName.addEventListener("pointerleave", () => {
-      heroName.style.transform = "";
+      heroName.style.removeProperty("transform");
       heroName.style.filter = "";
       heroName.style.animationPlayState = "";
       heroName.classList.remove("is-cursor-tilting");
