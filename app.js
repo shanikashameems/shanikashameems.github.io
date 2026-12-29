@@ -543,7 +543,7 @@
       line.replaceChildren(...characters.map((character, index) => {
         const letter = document.createElement("span");
         letter.className = "hero-letter";
-        letter.textContent = character === " " ? "\\u00a0" : character;
+        letter.textContent = character === " " ? "\u00a0" : character;
         letter.setAttribute("role", "button");
         letter.setAttribute("tabindex", "0");
         letter.setAttribute("aria-label", character === " " ? "space" : character);
