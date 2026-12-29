@@ -1195,3 +1195,146 @@ body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::af
    animation:none!important;opacity:1!important;transform:none!important
  }
 }
+
+
+/* =========================================================
+   DOOMSDAY ARCHIVE / GLOBAL TYPOGRAPHY + INTERACTION UPGRADE
+   ========================================================= */
+:root{
+ --white:#fff;
+ --silver:#F0F5EC;
+ --muted:#D2DCCF;
+ --neon:#9CFF1E;
+ --lime:#9CFF1E;
+ --sans:"Space Grotesk",Arial,sans-serif;
+ --mono:"Share Tech Mono","Space Mono",monospace;
+ --display:"Orbitron","Oxanium",Arial,sans-serif;
+}
+html,body{font-family:var(--sans)!important;color:#F0F5EC}
+body{background-color:#020402}
+p,li,input,textarea,button{font-family:var(--sans)}
+h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,
+.book-modal-content h2,.view-intro h1,.hero-name-title{
+ font-family:var(--display)!important;
+ font-weight:700;
+ letter-spacing:-.035em;
+}
+body :is(p,li,label,.hero-description,.note-copy,.note-aside,.section-intro,.reader-body,.book-modal-content section p){
+ color:#F0F5EC;
+}
+.site-header{
+ background:rgba(2,5,3,.94)!important;
+ border-bottom-color:rgba(156,255,30,.42)!important;
+ -webkit-backdrop-filter:blur(14px);
+ backdrop-filter:blur(14px);
+}
+.brand-name{color:#fff!important;font-size:clamp(13px,1vw,15px)!important}
+.main-nav a{
+ color:#F0F5EC!important;
+ opacity:1!important;
+ font-family:var(--display)!important;
+ font-size:13px!important;
+ font-weight:700!important;
+ letter-spacing:.025em!important;
+}
+.main-nav a[aria-current="page"]{color:#fff!important;text-shadow:0 0 14px rgba(156,255,30,.45)}
+.nav-indicator{background:#9CFF1E!important;box-shadow:0 0 14px rgba(156,255,30,.8)!important}
+.hero-eyebrow,.eyebrow,.hero-bottomline,.doom-reactor-label,.hero-index,
+.view-meta,.book-interaction-hint,.carousel-caption,.reader-context,
+.reader-meta,.essay-card-top,.essay-card-bottom,.book-kicker,.book-cover-footer,
+.book-modal-label,.book-modal-topline,.book-modal-footer,.note-stamp,
+.note-quote-kicker,.site-footer,.archive-count,.filter-button,.post-search kbd{
+ font-family:var(--mono)!important;
+ font-size:12px!important;
+ line-height:1.55!important;
+ letter-spacing:.11em!important;
+ color:#F0F5EC!important;
+ opacity:1!important;
+}
+.hero-eyebrow{font-size:13px!important;letter-spacing:.16em!important}
+.hero-bottomline{font-size:12px!important}
+.hero-index span,.doom-reactor-label span,.doom-reactor-label strong{font-size:12px!important;color:#F0F5EC!important}
+.hero-description{font-size:clamp(16px,1.25vw,19px)!important;line-height:1.8!important;color:#F0F5EC!important}
+.hero-name-title{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:.08em!important;width:100%!important;margin:36px 0 30px!important;
+ padding:0 0 .1em!important;overflow:visible!important;
+ font-size:clamp(48px,7.3vw,108px)!important;line-height:1.08!important;
+ letter-spacing:-.045em!important;font-weight:900!important;
+}
+.hero-name-line{
+ display:block!important;position:relative!important;width:max-content!important;
+ max-width:100%!important;white-space:nowrap!important;overflow:visible!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 0 18px rgba(156,255,30,.16)!important;
+}
+.hero-name-secondary{color:#9CFF1E!important;-webkit-text-fill-color:#9CFF1E!important}
+#posts-hero .hero-name-title.is-name-animating .hero-name-line{
+ animation:doomsday-heading-arrive .85s cubic-bezier(.2,.75,.2,1) both!important;
+}
+#posts-hero .hero-name-title.is-name-animating .hero-name-secondary{animation-delay:.18s!important}
+@keyframes doomsday-heading-arrive{
+ from{opacity:0;transform:translate3d(0,22px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+.hero-eyebrow .classified-copy{display:inline-block;min-width:245px;color:#F0F5EC}
+.hero-eyebrow .classified-copy.is-decoding{color:#9CFF1E;text-shadow:0 0 12px rgba(156,255,30,.3)}
+.orbital-mark{
+ transform-style:preserve-3d;
+ will-change:transform;
+ transition:filter .25s ease;
+ filter:drop-shadow(0 0 18px rgba(156,255,30,.2));
+}
+.orbital-mark.is-cursor-hot{filter:drop-shadow(0 0 34px rgba(156,255,30,.52))}
+.orbital-ring{border-color:rgba(156,255,30,.7)!important}
+.orbital-core{background:radial-gradient(circle at 35% 30%,#f2ffd9 0,#9CFF1E 18%,#42c900 48%,#062000 76%)!important;box-shadow:0 0 24px #9CFF1E,0 0 65px rgba(156,255,30,.55)!important}
+.scroll-cube-scene{transform-style:preserve-3d;will-change:transform}
+.scroll-cube-face{border-color:rgba(156,255,30,.8)!important;box-shadow:inset 0 0 20px rgba(156,255,30,.1),0 0 14px rgba(156,255,30,.12)!important}
+.scroll-cube-core{background:#9CFF1E!important;box-shadow:0 0 22px #9CFF1E,0 0 48px rgba(156,255,30,.55)!important}
+.doom-reactor-label,.hero-index{color:#fff!important}
+.section-heading h2,.view-intro h1{color:#fff!important}
+.section-heading h2 span,.view-intro h1 span{color:#9CFF1E!important}
+.note-welcome,.note-copy p,.note-aside>p,.author-note-card,.section-intro{color:#F0F5EC!important}
+.note-quote,.author-note-card,.essay-card,.book-modal-card{
+ border-color:rgba(156,255,30,.38)!important;
+}
+.essay-card-top,.essay-card-bottom,.essay-category,.essay-card time,
+.book-cover-author,.book-kicker,.book-cover-footer,.book-interaction-hint,
+.carousel-caption,.view-meta,.note-stamp,.book-modal-label,.book-modal-author{
+ color:#F0F5EC!important;opacity:1!important;
+}
+.essay-card h3{color:#fff!important;font-family:var(--display)!important}
+.essay-card p{color:#F0F5EC!important}
+.filter-button{color:#F0F5EC!important}
+.filter-button.is-active{color:#fff!important;background:rgba(156,255,30,.13)!important}
+.post-search input{color:#fff!important}
+.post-search input::placeholder{color:#D2DCCF!important;opacity:1!important}
+.site-footer{color:#F0F5EC!important}
+.site-footer a{color:#9CFF1E!important}
+.reader-article h2,.book-modal-content h2{color:#fff!important}
+.reader-excerpt,.reader-body,.book-modal-content section p{color:#F0F5EC!important}
+.reader-meta,.reader-context,.reader-category{color:#F0F5EC!important}
+button,a,.essay-card{transition:color .22s ease,border-color .22s ease,box-shadow .22s ease}
+.main-nav a:hover,.brand:hover,.site-footer a:hover{color:#9CFF1E!important;text-shadow:0 0 16px rgba(156,255,30,.4)}
+.hero-name-line{transform-style:preserve-3d;transition:text-shadow .25s ease}
+.hero-name-title.is-pointer-hot .hero-name-line{text-shadow:0 0 22px rgba(156,255,30,.3)!important}
+.doom-cursor-spotlight{
+ position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.7;
+ background:radial-gradient(480px circle at var(--spot-x,50%) var(--spot-y,40%),rgba(156,255,30,.095),transparent 68%);
+ transition:opacity .25s ease;
+}
+body:has(dialog[open]) .doom-cursor-spotlight{opacity:.15}
+@media(pointer:coarse){
+ .doom-cursor-spotlight{display:none}
+ .orbital-mark,.scroll-cube-scene{animation:doomsday-idle-float 7s ease-in-out infinite alternate}
+}
+@keyframes doomsday-idle-float{from{transform:translate3d(0,-5px,0) rotateX(-2deg)}to{transform:translate3d(0,5px,0) rotateX(2deg)}}
+@media(max-width:700px){
+ .hero-name-title{font-size:clamp(38px,11vw,68px)!important}
+ .hero-eyebrow .classified-copy{min-width:0}
+ .hero-eyebrow,.hero-bottomline,.doom-reactor-label,.hero-index,.view-meta,.book-interaction-hint,.carousel-caption,.note-stamp,.site-footer{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #posts-hero .hero-name-title .hero-name-line{animation:none!important}
+ .doom-cursor-spotlight{display:none}
+}
