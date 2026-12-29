@@ -1635,3 +1635,20 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 @media(prefers-reduced-motion:reduce){
   #posts-hero #posts-title .hero-letter{transition:none!important}
 }
+
+
+/* Persistent Saturn: a restrained planet and a single revolving ring. */
+.saturn-companion{position:fixed;z-index:8;right:clamp(22px,4.2vw,68px);top:50%;width:clamp(112px,13vw,178px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;isolation:isolate;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}
+.saturn-planet{position:absolute;z-index:2;width:53%;aspect-ratio:1;left:23.5%;top:23.5%;border-radius:50%;background:radial-gradient(ellipse at 32% 25%,rgba(255,245,205,.95) 0 5%,transparent 22%),repeating-linear-gradient(0deg,transparent 0 8%,rgba(91,56,27,.22) 9% 12%,rgba(255,232,176,.24) 14% 17%,transparent 20% 27%),radial-gradient(circle at 34% 30%,#f7dfaa 0,#c99b62 38%,#95653e 70%,#51351f 100%);box-shadow:inset -13px -8px 18px rgba(23,14,8,.5),inset 5px 3px 12px rgba(255,245,215,.45),0 0 24px rgba(222,177,112,.12)}
+.saturn-ring{position:absolute;z-index:3;left:-4%;top:34%;width:108%;height:34%;border:clamp(5px,.7vw,9px) solid rgba(218,190,145,.88);border-left-color:rgba(124,91,59,.9);border-right-color:rgba(244,221,178,.92);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 10px rgba(230,196,143,.15),inset 0 0 5px rgba(44,28,16,.55);animation:saturn-ring-revolve 9s linear infinite}
+.saturn-orbit{position:absolute;left:-7%;top:29%;width:114%;height:43%;border:1px solid rgba(235,211,169,.2);border-radius:50%;transform:rotate(-22deg)}
+.saturn-orbit-back{z-index:1;clip-path:inset(0 0 50% 0)}
+.saturn-orbit-front{z-index:4;clip-path:inset(50% 0 0 0);border-color:rgba(235,211,169,.45)}
+@keyframes saturn-ring-revolve{0%{transform:rotate(-22deg) scaleY(.72)}50%{transform:rotate(158deg) scaleY(1)}100%{transform:rotate(338deg) scaleY(.72)}}
+#posts-title .hero-name-line.is-typing::after{content:"";display:inline-block;width:3px;height:.82em;margin-left:.12em;vertical-align:-.04em;background:#9cff1e;box-shadow:0 0 12px rgba(156,255,30,.65);animation:typewriter-caret .72s steps(1,end) infinite}
+@keyframes typewriter-caret{50%{opacity:0}}
+/* Replace the previous floating/tilting name motion with the typewriter reveal. */
+.view-posts.is-active #posts-title.hero-name-title{animation:none!important;transform:none!important;cursor:default!important}
+.view-posts.is-active #posts-title.hero-name-title:hover{animation:none!important}
+@media(max-width:700px){.saturn-companion{right:12px;top:auto;bottom:18px;width:82px;opacity:.78;transform:none}}
+@media(prefers-reduced-motion:reduce){.saturn-ring{animation:none}#posts-title .hero-name-line.is-typing::after{animation:none}}
