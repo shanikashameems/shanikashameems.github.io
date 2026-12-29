@@ -122,8 +122,7 @@
     requestAnimationFrame(() => {
       moveNavIndicator();
       animateReveals(incoming);
-      updateScrollCompanion();
-      if (name === "books") requestAnimationFrame(updateBookCarousel);
+        if (name === "books") requestAnimationFrame(updateBookCarousel);
       if (name === "posts") animateHero();
       if (ScrollTrigger) ScrollTrigger.refresh();
     });
@@ -535,62 +534,33 @@
     if (event.target === bookDialog) closeBookModal();
   });
 
-  // Individual interactive letters: click or keyboard-activate one to pop it forward.
+  // Type the hero name once on page load.
   const heroName = $("#posts-title");
-  if (heroName) {
-    $(".hero-name-line", heroName).forEach(line => {
-      const characters = Array.from(line.textContent);
-      line.replaceChildren(...characters.map((character, index) => {
-        const letter = document.createElement("span");
-        letter.className = "hero-letter";
-        letter.textContent = character === " " ? "\u00a0" : character;
-        letter.setAttribute("role", "button");
-        letter.setAttribute("tabindex", "0");
-        letter.setAttribute("aria-label", character === " " ? "space" : character);
-        letter.dataset.letterIndex = String(index);
-        return letter;
-      }));
-    });
-    const activateLetter = letter => {
-      const wasActive = letter.classList.contains("is-letter-active");
-      $(".hero-letter.is-letter-active", heroName).forEach(item => {
-        item.classList.remove("is-letter-active");
-        item.setAttribute("aria-pressed", "false");
-      });
-      if (!wasActive) {
-        letter.classList.add("is-letter-active");
-        letter.setAttribute("aria-pressed", "true");
+  if (heroName && !reduced) {
+    const lines = $$(".hero-name-line", heroName);
+    const fullText = lines.map(line => line.textContent);
+    lines.forEach(line => { line.textContent = ""; line.classList.add("is-typing"); });
+    let lineIndex = 0;
+    let charIndex = 0;
+    const typeNext = () => {
+      const line = lines[lineIndex];
+      const chars = Array.from(fullText[lineIndex] || "");
+      if (charIndex < chars.length) {
+        line.textContent += chars[charIndex++];
+        window.setTimeout(typeNext, 92);
+      } else if (lineIndex < lines.length - 1) {
+        line.classList.remove("is-typing");
+        lineIndex += 1;
+        charIndex = 0;
+        window.setTimeout(typeNext, 180);
+      } else {
+        line.classList.remove("is-typing");
+        heroName.classList.add("is-typed");
       }
     };
-    heroName.addEventListener("click", event => {
-      const letter = event.target.closest(".hero-letter");
-      if (letter) activateLetter(letter);
-    });
-    heroName.addEventListener("keydown", event => {
-      const letter = event.target.closest(".hero-letter");
-      if (!letter || !["Enter", " "].includes(event.key)) return;
-      event.preventDefault();
-      activateLetter(letter);
-    });
-  }
-  if (heroName && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    heroName.addEventListener("pointermove", event => {
-      const rect = heroName.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      const rotateY = nx * 28;
-      const rotateX = -ny * 22;
-      heroName.style.animationPlayState = "paused";
-      heroName.style.setProperty("transform", "perspective(760px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translate3d(" + (nx * 10).toFixed(1) + "px," + (ny * 9).toFixed(1) + "px,42px)", "important");
-      heroName.style.filter = "drop-shadow(" + (-nx * 18).toFixed(1) + "px " + (18 + ny * 12).toFixed(1) + "px 30px rgba(156,255,30,.24))";
-      heroName.classList.add("is-cursor-tilting");
-    });
-    heroName.addEventListener("pointerleave", () => {
-      heroName.style.removeProperty("transform");
-      heroName.style.filter = "";
-      heroName.style.animationPlayState = "";
-      heroName.classList.remove("is-cursor-tilting");
-    });
+    window.setTimeout(typeNext, 420);
+  } else if (heroName) {
+    heroName.classList.add("is-typed");
   }
 
   const animateHero = () => {
@@ -604,38 +574,6 @@
       heroCopy.style.opacity = "1";
     }
   };
-
-  const scrollCompanion = $("#scroll-companion");
-  const scrollProgressFill = $("#scroll-progress-fill");
-  const scrollPercent = $("#scroll-percent");
-  const scrollViewLabel = $("#scroll-view-label");
-  let scrollCompanionFrame = 0;
-
-  const updateScrollCompanion = () => {
-    if (!scrollCompanion || scrollCompanionFrame) return;
-    scrollCompanionFrame = requestAnimationFrame(() => {
-      scrollCompanionFrame = 0;
-      const documentHeight = document.documentElement.scrollHeight;
-      const scrollRange = Math.max(0, documentHeight - window.innerHeight);
-      const progress = reduced || scrollRange === 0
-        ? 0
-        : Math.min(1, Math.max(0, window.scrollY / scrollRange));
-      const travel = Math.max(0, window.innerHeight * 0.68);
-      const rotation = progress * 540;
-
-      scrollCompanion.style.setProperty("--scroll-travel", (travel * progress) + "px");
-      scrollCompanion.style.setProperty("--scroll-progress", String(progress));
-      scrollCompanion.style.setProperty("--cube-rotate-x", (24 + rotation * 0.72) + "deg");
-      scrollCompanion.style.setProperty("--cube-rotate-y", (-35 + rotation) + "deg");
-      scrollCompanion.style.setProperty("--cube-rotate-z", (rotation * 0.42) + "deg");
-      if (scrollProgressFill) scrollProgressFill.style.transform = "scaleY(" + progress + ")";
-      if (scrollPercent) scrollPercent.textContent = String(Math.round(progress * 100)).padStart(2, "0");
-      if (scrollViewLabel) scrollViewLabel.textContent = "/ " + activeView.toUpperCase();
-    });
-  };
-
-  window.addEventListener("scroll", updateScrollCompanion, { passive: true });
-  window.addEventListener("resize", updateScrollCompanion, { passive: true });
 
   $$(".filter-button, .reader-return").forEach(element => {
     element.addEventListener("pointermove", event => {
