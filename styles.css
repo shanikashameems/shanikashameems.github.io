@@ -840,3 +840,52 @@ main,#view-stage,.site-footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   .hero-char{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* Stable hero heading: render real text, not per-character fragments. */
+.hero-title{
+  display:flex!important;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:.035em;
+  width:100%;
+  font-size:clamp(4rem,7.3vw,7.4rem)!important;
+  line-height:.98!important;
+  letter-spacing:-.075em!important;
+  white-space:normal;
+}
+.hero-title .hero-line{
+  display:block;
+  width:auto;
+  max-width:100%;
+  overflow:visible!important;
+  padding:0 .08em .07em 0;
+  white-space:nowrap;
+}
+.hero-title .hero-line>span{
+  display:block;
+  width:auto;
+  line-height:1.02;
+  white-space:nowrap;
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+.hero-title .hero-line-muted>span{
+  background:linear-gradient(180deg,#f4f7f4 4%,#cbd3ce 48%,#7d8982 82%,#e5ebe6 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::after{display:none!important}
+@media(max-width:1100px) and (min-width:701px){
+ .hero-title{font-size:clamp(3.8rem,6.8vw,6rem)!important}
+}
+@media(max-width:700px){
+ .hero-title{font-size:clamp(3.2rem,12vw,5.2rem)!important}
+}
+@media(max-width:390px){
+ .hero-title{font-size:clamp(2.9rem,11.5vw,3.8rem)!important}
+}
