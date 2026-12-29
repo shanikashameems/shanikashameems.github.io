@@ -1646,3 +1646,24 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 @media(prefers-reduced-motion:reduce){.saturn-ring{animation:none}#posts-title .hero-name-line.is-typing::after{animation:none}}
 
 
+
+/* Keep the name fully under the typewriter's control after the loader exits. */
+.view-posts.is-active #posts-hero #posts-title .hero-name-line{
+  animation:none!important;
+}
+.view-posts.is-active #posts-hero #posts-title .hero-name-line.is-typing::after{
+  content:""!important;
+  position:static!important;
+  display:inline-block!important;
+  width:3px!important;
+  height:.82em!important;
+  margin-left:.12em!important;
+  vertical-align:-.04em!important;
+  background:#aaff38!important;
+  box-shadow:0 0 12px rgba(170,255,56,.75)!important;
+  transform:none!important;
+  animation:typewriter-caret .72s steps(1,end) infinite!important;
+}
+.view-posts.is-active #posts-hero #posts-title .hero-name-line:not(.is-typing)::after{
+  content:none!important;
+}

@@ -539,7 +539,7 @@
   const startHeroTypewriter = () => {
     if (!heroName || heroName.dataset.typewriterStarted === "true") return;
     heroName.dataset.typewriterStarted = "true";
-    const lines = $(".hero-name-line", heroName);
+    const lines = $$(".hero-name-line", heroName);
     const fullText = lines.map(line => line.textContent);
     if (reduced) {
       heroName.classList.add("is-typed");
