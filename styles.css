@@ -1112,3 +1112,86 @@ body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::af
 #posts-hero #posts-title:before,#posts-hero #posts-title:after,
 #posts-hero #posts-title span:before,#posts-hero #posts-title span:after{display:none!important;content:none!important}
 @media(max-width:700px){#posts-hero #posts-title{font-size:clamp(42px,12vw,76px)!important}}
+
+
+/* DOOMSDAY NAME LOCKUP: animated, cinematic, and always readable. */
+#posts-hero #posts-title.hero-name-title{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:.055em!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:36px 0 30px!important;
+  padding:0 0 .08em!important;
+  overflow:visible!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(54px,8.1vw,116px)!important;
+  font-weight:900!important;
+  line-height:.98!important;
+  letter-spacing:-.065em!important;
+  color:#f5f8f5!important;
+  -webkit-text-fill-color:#f5f8f5!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.8)!important;
+  background:none!important;
+  filter:none!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  animation:none!important;
+}
+#posts-hero #posts-title .hero-name-line{
+  display:block!important;
+  position:relative!important;
+  width:max-content!important;
+  max-width:100%!important;
+  padding:0 .06em .045em 0!important;
+  white-space:nowrap!important;
+  color:#f5f8f5!important;
+  -webkit-text-fill-color:#f5f8f5!important;
+  background:none!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.8)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+  animation:doomsday-name-arrive .85s cubic-bezier(.2,.75,.2,1) both!important;
+}
+#posts-hero #posts-title .hero-name-secondary{
+  color:#aaff38!important;
+  -webkit-text-fill-color:#aaff38!important;
+  animation-delay:.22s!important;
+}
+#posts-hero #posts-title .hero-name-line::after{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  bottom:-.07em!important;
+  width:100%!important;
+  height:2px!important;
+  background:linear-gradient(90deg,#aaff38,rgba(170,255,56,.12),transparent)!important;
+  transform:scaleX(0)!important;
+  transform-origin:left center!important;
+  animation:doomsday-name-rule .65s ease-out .7s both!important;
+}
+@keyframes doomsday-name-arrive{
+  0%{opacity:.35;transform:translate3d(0,18px,0);filter:none}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:none}
+}
+@keyframes doomsday-name-rule{
+  to{transform:scaleX(1)}
+}
+#posts-hero .hero-description{
+  color:#e1e7e2!important;
+  opacity:1!important;
+  filter:none!important;
+}
+@media(max-width:700px){
+ #posts-hero #posts-title.hero-name-title{font-size:clamp(42px,11.8vw,76px)!important;margin:28px 0 25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #posts-hero #posts-title .hero-name-line,
+ #posts-hero #posts-title .hero-name-line::after{
+   animation:none!important;opacity:1!important;transform:none!important
+ }
+}
