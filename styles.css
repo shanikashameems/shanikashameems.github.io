@@ -668,14 +668,14 @@ body{
  #030504;
 }
 .doom-grid{
- position:fixed;z-index:-3;inset:0;pointer-events:none;opacity:.2;
+ position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.2;
  background-image:linear-gradient(rgba(174,190,180,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(174,190,180,.055) 1px,transparent 1px);
  background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 92%);
  animation:grid-drift 28s linear infinite;
 }
-.doom-vignette{position:fixed;z-index:-2;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.78) 100%)}
+.doom-vignette{position:fixed;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.78) 100%)}
 .doom-scanlines{position:fixed;z-index:799;inset:0;pointer-events:none;opacity:.055;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(190,210,195,.16) 4px);mix-blend-mode:screen}
-.doom-sigil{position:fixed;z-index:-1;top:17vh;right:-13vw;width:min(52vw,680px);aspect-ratio:1;pointer-events:none;opacity:.22;transform:rotate(-18deg);filter:drop-shadow(0 0 24px rgba(155,255,0,.14))}
+.doom-sigil{position:fixed;z-index:0;top:17vh;right:-13vw;width:min(52vw,680px);aspect-ratio:1;pointer-events:none;opacity:.22;transform:rotate(-18deg);filter:drop-shadow(0 0 24px rgba(155,255,0,.14))}
 .doom-sigil:before,.doom-sigil:after,.doom-sigil span,.doom-sigil i,.doom-sigil b{position:absolute;inset:0;display:block;border:1px solid rgba(180,195,185,.5);content:"";clip-path:polygon(50% 0,88% 16%,100% 50%,82% 87%,50% 100%,14% 83%,0 50%,17% 13%)}
 .doom-sigil:after{inset:11%;border:2px solid rgba(155,255,0,.62);transform:rotate(45deg)}
 .doom-sigil span{inset:23%;border:1px solid rgba(220,230,225,.65);transform:rotate(22.5deg)}
@@ -684,6 +684,7 @@ body{
 @keyframes grid-drift{to{background-position:72px 72px}}
 @keyframes sigil-turn{to{transform:rotate(342deg)}}
 .doom-sigil{animation:sigil-turn 90s linear infinite}
+main,#view-stage,.site-footer{position:relative;z-index:1}
 .site-header{border-bottom-color:rgba(155,255,0,.25);box-shadow:0 10px 45px rgba(0,0,0,.46),0 1px rgba(220,230,225,.04)}
 .brand-name{letter-spacing:.015em;text-transform:uppercase;font-size:.88rem}
 .brand-status{background:#baff2b;box-shadow:0 0 9px #baff2b,0 0 25px rgba(155,255,0,.9)}
@@ -723,3 +724,27 @@ body{
 .preloader-track span{background:linear-gradient(90deg,#e3e9e4,#9bff00);box-shadow:0 0 9px #9bff00,0 0 28px #9bff00}
 @media(max-width:700px){.doom-sigil{top:14vh;right:-36vw;width:100vw;opacity:.15}.doom-scanlines{opacity:.025}}
 @media(prefers-reduced-motion:reduce){.doom-grid,.doom-sigil{animation:none!important}}
+
+/* intensified Doomsday motion language */
+.posts-hero{overflow:visible}
+.posts-hero .hero-copy:before{
+ content:"";position:absolute;z-index:-1;top:-12%;left:-9%;width:112%;height:122%;
+ pointer-events:none;opacity:.32;
+ background:linear-gradient(112deg,transparent 0 42%,rgba(220,230,224,.10) 48%,rgba(155,255,0,.16) 49%,transparent 53% 100%);
+ transform:translateX(-115%);animation:doom-sweep 8s cubic-bezier(.65,0,.35,1) infinite;
+}
+@keyframes doom-sweep{0%,36%{transform:translateX(-115%);opacity:0}43%{opacity:.65}58%,100%{transform:translateX(115%);opacity:0}}
+.posts-hero:after{animation:threat-pulse 6s ease-in-out infinite alternate}
+@keyframes threat-pulse{from{transform:rotate(-4deg) scale(.96);opacity:.45}to{transform:rotate(4deg) scale(1.04);opacity:1}}
+.hero-eyebrow .status-dot{animation:alert-beat 1.8s steps(2,end) infinite}
+@keyframes alert-beat{50%{opacity:.26;box-shadow:0 0 2px #9bff00}}
+.essay-card{transform-style:preserve-3d}
+.essay-card:before{transform:translateX(-110%);transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .35s}
+.essay-card:hover:before{transform:translateX(0)}
+.preloader-mark{position:relative;isolation:isolate}
+.preloader-mark:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(155,255,0,.35);transform:rotate(45deg);animation:core-frame 5s linear infinite}
+@keyframes core-frame{to{transform:rotate(405deg)}}
+@media(max-width:700px){.posts-hero .hero-copy:before{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .posts-hero .hero-copy:before,.posts-hero:after,.hero-eyebrow .status-dot,.preloader-mark:after{animation:none!important}
+}
