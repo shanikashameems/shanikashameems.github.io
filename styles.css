@@ -889,3 +889,64 @@ body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::af
 @media(max-width:390px){
  .hero-title{font-size:clamp(2.9rem,11.5vw,3.8rem)!important}
 }
+
+
+/* FINAL LEGIBILITY OVERRIDE: solid, sharp, readable hero type. */
+.view-posts.is-active .hero-title,
+.view-posts.is-active .hero-title *{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-weight:800!important;
+  font-style:normal!important;
+  text-transform:uppercase!important;
+  letter-spacing:-.065em!important;
+  line-height:1.02!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:none!important;
+  clip-path:none!important;
+  mask:none!important;
+  -webkit-mask:none!important;
+  animation:none!important;
+  transition:none!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.55)!important;
+}
+.view-posts.is-active .hero-title{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:.08em!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:34px 0 30px!important;
+  overflow:visible!important;
+  font-size:clamp(4.2rem,8.2vw,8.1rem)!important;
+  color:#f4f7f4!important;
+}
+.view-posts.is-active .hero-title .hero-line,
+.view-posts.is-active .hero-title .hero-line>span{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  height:auto!important;
+  padding:0!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  color:#f4f7f4!important;
+  -webkit-text-fill-color:#f4f7f4!important;
+  background:none!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.55)!important;
+}
+.view-posts.is-active .hero-title .hero-line-muted>span{
+  color:#b9ff59!important;
+  -webkit-text-fill-color:#b9ff59!important;
+}
+.view-posts.is-active .hero-title .hero-line>span::before,
+.view-posts.is-active .hero-title .hero-line>span::after{content:none!important;display:none!important}
+@media(max-width:700px){
+ .view-posts.is-active .hero-title{font-size:clamp(3.1rem,12vw,5rem)!important;margin:27px 0 24px!important}
+}
+@media(max-width:390px){
+ .view-posts.is-active .hero-title{font-size:clamp(2.75rem,11vw,3.55rem)!important}
+}
