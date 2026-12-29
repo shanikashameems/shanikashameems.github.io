@@ -682,7 +682,7 @@ body{
 .doom-sigil i{inset:34%;border:2px solid rgba(155,255,0,.54);transform:rotate(67.5deg)}
 .doom-sigil b{inset:43%;border:1px solid rgba(230,235,230,.5);transform:rotate(90deg)}
 @keyframes grid-drift{to{background-position:72px 72px}}
-@keyframes sigil-turn{to{transform:rotate(342deg)}}
+@keyframes sigil-turn{to{transform:rotate(360deg)}}
 .doom-sigil{animation:sigil-turn 90s linear infinite}
 main,#view-stage,.site-footer{position:relative;z-index:1}
 .site-header{border-bottom-color:rgba(155,255,0,.25);box-shadow:0 10px 45px rgba(0,0,0,.46),0 1px rgba(220,230,225,.04)}
