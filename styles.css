@@ -950,3 +950,52 @@ body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::af
 @media(max-width:390px){
  .view-posts.is-active .hero-title{font-size:clamp(2.75rem,11vw,3.55rem)!important}
 }
+
+
+/* Plain-text name: no character animation, clipping, blur, masks or caret. */
+.view-posts.is-active #posts-title{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin:34px 0 28px!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:#f5f7f5!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(52px,8.2vw,122px)!important;
+  font-weight:800!important;
+  line-height:.98!important;
+  letter-spacing:-.065em!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+  clip-path:none!important;
+  mask:none!important;
+  -webkit-mask:none!important;
+  animation:none!important;
+}
+.view-posts.is-active #posts-title br{display:block!important}
+.view-posts.is-active #posts-title span{
+  display:inline!important;
+  color:#b9ff59!important;
+  background:none!important;
+  -webkit-text-fill-color:#b9ff59!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+  clip-path:none!important;
+  animation:none!important;
+}
+.view-posts.is-active #posts-title::before,
+.view-posts.is-active #posts-title::after,
+.view-posts.is-active #posts-title span::before,
+.view-posts.is-active #posts-title span::after{display:none!important;content:none!important}
+@media(max-width:700px){
+ .view-posts.is-active #posts-title{font-size:clamp(43px,12vw,78px)!important}
+}
