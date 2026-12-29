@@ -1638,7 +1638,7 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 
 
 /* Persistent Saturn: a restrained planet and a single revolving ring. */
-.saturn-companion{position:fixed;z-index:8;right:clamp(22px,4.2vw,68px);top:50%;width:clamp(112px,13vw,178px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;isolation:isolate;filter:drop-shadow(0 18px 28px rgba(0,0,0,.42))}
+.saturn-companion{position:fixed!important;z-index:950!important;right:clamp(22px,3.2vw,54px)!important;top:52%!important;width:clamp(160px,18vw,230px)!important;aspect-ratio:1;transform:translateY(-50%)!important;pointer-events:none;isolation:isolate;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 18px 28px rgba(0,0,0,.58))}
 .saturn-planet{position:absolute;z-index:2;width:53%;aspect-ratio:1;left:23.5%;top:23.5%;border-radius:50%;background:radial-gradient(ellipse at 32% 25%,rgba(255,245,205,.95) 0 5%,transparent 22%),repeating-linear-gradient(0deg,transparent 0 8%,rgba(91,56,27,.22) 9% 12%,rgba(255,232,176,.24) 14% 17%,transparent 20% 27%),radial-gradient(circle at 34% 30%,#f7dfaa 0,#c99b62 38%,#95653e 70%,#51351f 100%);box-shadow:inset -13px -8px 18px rgba(23,14,8,.5),inset 5px 3px 12px rgba(255,245,215,.45),0 0 24px rgba(222,177,112,.12)}
 .saturn-ring{position:absolute;z-index:3;left:-4%;top:34%;width:108%;height:34%;border:clamp(5px,.7vw,9px) solid rgba(218,190,145,.88);border-left-color:rgba(124,91,59,.9);border-right-color:rgba(244,221,178,.92);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 10px rgba(230,196,143,.15),inset 0 0 5px rgba(44,28,16,.55);animation:saturn-ring-revolve 9s linear infinite}
 .saturn-orbit{position:absolute;left:-7%;top:29%;width:114%;height:43%;border:1px solid rgba(235,211,169,.2);border-radius:50%;transform:rotate(-22deg)}
@@ -1650,5 +1650,5 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
 /* Replace the previous floating/tilting name motion with the typewriter reveal. */
 .view-posts.is-active #posts-title.hero-name-title{animation:none!important;transform:none!important;cursor:default!important}
 .view-posts.is-active #posts-title.hero-name-title:hover{animation:none!important}
-@media(max-width:700px){.saturn-companion{right:12px;top:auto;bottom:18px;width:82px;opacity:.78;transform:none}}
+@media(max-width:700px){.saturn-companion{right:12px!important;top:auto!important;bottom:84px!important;width:112px!important;opacity:.92!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.saturn-ring{animation:none}#posts-title .hero-name-line.is-typing::after{animation:none}}
