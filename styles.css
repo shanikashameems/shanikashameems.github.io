@@ -1396,3 +1396,45 @@ h1,h2,h3,.brand-name,.main-nav a,.section-heading h2,.reader-article h2,.book-mo
  .hero-eyebrow,.hero-bottomline,.eyebrow,.view-meta,.book-interaction-hint,.carousel-caption,.note-stamp,.site-footer{font-size:12px!important}
  .archive-status-panel{min-height:230px!important}
 }
+
+
+/* Restore the pre-redesign name treatment and remove the right-side hero panel. */
+.view-posts.is-active .hero-name-title{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  margin:26px 0 20px!important;
+  font-family:"Plus Jakarta Sans",Arial,sans-serif!important;
+  font-size:clamp(4.8rem,10.3vw,9.3rem)!important;
+  font-weight:700!important;
+  line-height:.92!important;
+  letter-spacing:-.095em!important;
+  text-transform:none!important;
+  text-shadow:0 0 22px rgba(0,255,65,.09)!important;
+}
+.view-posts.is-active .hero-name-title .hero-name-line{
+  display:block!important;
+  font-family:inherit!important;
+  font-size:inherit!important;
+  font-weight:inherit!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  text-transform:none!important;
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  -webkit-text-fill-color:initial!important;
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+  animation:none!important;
+}
+.view-posts.is-active .hero-name-primary{color:#fff!important}
+.view-posts.is-active .hero-name-secondary{color:#d8ded9!important}
+.view-posts .archive-status-panel{display:none!important}
+@media(max-width:700px){
+ .view-posts.is-active .hero-name-title{font-size:clamp(3.1rem,12vw,5rem)!important;margin:27px 0 24px!important}
+}
+@media(max-width:390px){
+ .view-posts.is-active .hero-name-title{font-size:clamp(2.75rem,11vw,3.55rem)!important}
+}
