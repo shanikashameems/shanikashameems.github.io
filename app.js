@@ -535,8 +535,44 @@
     if (event.target === bookDialog) closeBookModal();
   });
 
-  // Cursor-driven 3D response for the homepage name.
+  // Individual interactive letters: click or keyboard-activate one to pop it forward.
   const heroName = $("#posts-title");
+  if (heroName) {
+    $(".hero-name-line", heroName).forEach(line => {
+      const characters = Array.from(line.textContent);
+      line.replaceChildren(...characters.map((character, index) => {
+        const letter = document.createElement("span");
+        letter.className = "hero-letter";
+        letter.textContent = character === " " ? "\\u00a0" : character;
+        letter.setAttribute("role", "button");
+        letter.setAttribute("tabindex", "0");
+        letter.setAttribute("aria-label", character === " " ? "space" : character);
+        letter.dataset.letterIndex = String(index);
+        return letter;
+      }));
+    });
+    const activateLetter = letter => {
+      const wasActive = letter.classList.contains("is-letter-active");
+      $(".hero-letter.is-letter-active", heroName).forEach(item => {
+        item.classList.remove("is-letter-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+      if (!wasActive) {
+        letter.classList.add("is-letter-active");
+        letter.setAttribute("aria-pressed", "true");
+      }
+    };
+    heroName.addEventListener("click", event => {
+      const letter = event.target.closest(".hero-letter");
+      if (letter) activateLetter(letter);
+    });
+    heroName.addEventListener("keydown", event => {
+      const letter = event.target.closest(".hero-letter");
+      if (!letter || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      activateLetter(letter);
+    });
+  }
   if (heroName && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     heroName.addEventListener("pointermove", event => {
       const rect = heroName.getBoundingClientRect();
