@@ -748,3 +748,30 @@ main,#view-stage,.site-footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
  .posts-hero .hero-copy:before,.posts-hero:after,.hero-eyebrow .status-dot,.preloader-mark:after{animation:none!important}
 }
+
+/* Three-dimensional reactor centerpiece */
+.doom-reactor{position:relative;align-items:center;padding:20px 0 10px}
+.doom-reactor-label{display:flex;width:min(280px,100%);align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(195,210,200,.2);color:#9ba7a0;font:8px var(--mono);letter-spacing:.16em}
+.doom-reactor-label strong{color:#c5ff63;font-weight:500}
+.doom-reactor .orbital-mark{width:min(28vw,345px);margin:10px 0 18px;filter:drop-shadow(0 0 30px rgba(155,255,0,.08));transform-style:preserve-3d}
+.doom-reactor .orbital-mark:after{position:absolute;inset:4%;border:1px solid rgba(215,225,218,.65);clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);content:"";animation:reactor-frame 34s linear infinite}
+@keyframes reactor-frame{to{transform:rotate(360deg)}}
+.doom-reactor .orbital-ring{border-color:rgba(195,210,200,.44);box-shadow:0 0 22px rgba(155,255,0,.09),inset 0 0 25px rgba(155,255,0,.04)}
+.doom-reactor .ring-two{border-color:rgba(155,255,0,.72);border-style:dashed}
+.doom-reactor .ring-three{border-color:rgba(220,230,224,.78);border-style:double}
+.doom-reactor .orbital-mark:before{background:radial-gradient(circle,rgba(155,255,0,.32),rgba(155,255,0,.06) 42%,transparent 72%);filter:blur(21px)}
+.doom-reactor .orbital-core{
+ width:25%;border-radius:27%;transform:rotate(45deg);
+ border:1px solid #e9f2eb;
+ background:radial-gradient(circle at 32% 27%,#f3fff4 0,#d9e4da 12%,#9bff00 24%,#436c0a 48%,#081007 74%);
+ box-shadow:0 0 25px rgba(155,255,0,.94),0 0 90px rgba(155,255,0,.38),inset 0 0 20px rgba(255,255,255,.7);
+ animation:reactor-heartbeat 3.6s ease-in-out infinite alternate;
+}
+@keyframes reactor-heartbeat{0%{filter:brightness(.78);scale:.88;box-shadow:0 0 18px rgba(155,255,0,.58),0 0 54px rgba(155,255,0,.2)}100%{filter:brightness(1.3);scale:1.08;box-shadow:0 0 35px rgba(155,255,0,1),0 0 120px rgba(155,255,0,.55)}}
+.doom-reactor .orbital-spark{background:#e8f1ea;box-shadow:0 0 8px #fff,0 0 22px #9bff00}
+.doom-reactor .hero-index{border-color:rgba(190,205,195,.3)}
+.doom-reactor .hero-index strong{color:#d8ff98}
+.doom-reactor>p{max-width:280px;color:#adb8b0;font-size:11px;letter-spacing:.02em}
+@media(max-width:980px){.doom-reactor .orbital-mark{width:min(29vw,270px)}}
+@media(max-width:700px){.doom-reactor{display:none}}
+@media(prefers-reduced-motion:reduce){.doom-reactor .orbital-mark:after,.doom-reactor .orbital-core{animation:none!important}}
