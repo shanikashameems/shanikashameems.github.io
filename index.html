@@ -4,40 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#020202">
-  <meta name="description" content="A personal digital journal by Shanika Shameem S: essays, notes, books, and ideas worth keeping.">
+  <meta name="description" content="A cinematic personal archive by Shanika Shameem S: essays, notes, books, and ideas worth keeping.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Shanika Shameem S — Digital Journal">
-  <meta property="og:description" content="A quiet place for ideas, experiments, books, and moments worth keeping.">
+  <meta property="og:title" content="Shanika Shameem S — Doomsday Archive">
+  <meta property="og:description" content="A classified personal archive of ideas, experiments, books, and moments worth keeping.">
   <meta property="og:url" content="https://shanikashameems.github.io/">
-  <title>Shanika Shameem S — Digital Journal</title>
+  <title>Shanika Shameem S — Doomsday Archive</title>
   <link rel="icon" href="favicon.svg?v=monogram-s-20261130" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=cursor-after-typewriter-20261130">
+  <link rel="stylesheet" href="styles.css?v=doomsday-archive-20261229">
   <script defer src="data.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="app.js?v=hero-typewriter-stable-20261130"></script>
+  <script defer src="app.js?v=doomsday-archive-20261229"></script>
 </head>
 <body>
-  <div class="preloader" id="preloader" role="status" aria-label="Preparing the journal">
+  <div class="preloader" id="preloader" role="status" aria-label="Initializing archive">
     <div class="preloader-inner">
       <span class="preloader-mark">S</span>
-      <p class="preloader-name" aria-label="Hello, Namaskaram, Vanakkam, Hola, Bonjour">
-        <span>Hello</span>
-        <span>Namaskaram</span>
-        <span>Vanakkam</span>
-        <span>Hola</span>
-        <span>Bonjour</span>
+      <p class="preloader-name" aria-label="Initializing core, calibrating systems, synchronizing archive, scanning sectors, archive online">
+        <span>INITIALIZING CORE</span>
+        <span>CALIBRATING SYSTEMS</span>
+        <span>SYNCHRONIZING ARCHIVE</span>
+        <span>SCANNING SECTORS</span>
+        <span>ARCHIVE ONLINE</span>
       </p>
       <div class="preloader-track"><span id="preloader-progress"></span></div>
-      <span class="preloader-caption">A HELLO FROM AROUND THE WORLD</span>
+      <span class="preloader-caption">ARCHIVE SYSTEMS · ONLINE</span>
     </div>
     <div class="preloader-curtain"></div>
   </div>
-  <script src="preloader.js?v=multilingual-greetings-20261130"></script>
+  <script src="preloader.js?v=doomsday-archive-20261229"></script>
 
+  <div class="doom-grid" aria-hidden="true"></div>
+  <div class="doom-vignette" aria-hidden="true"></div>
+  <div class="doom-scanlines" aria-hidden="true"></div>
+  <div class="doom-sigil" aria-hidden="true"><span></span><i></i><b></b></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -84,12 +88,25 @@
       <div class="page-shell">
         <div class="posts-hero" id="posts-hero">
           <div class="hero-copy">
-            <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> PERSONAL JOURNAL <i>/</i> EST. 2025</p>
+            <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> DOOMSDAY ARCHIVE <i>/</i> EST. 2025</p>
             <h1 class="hero-title" id="posts-title" aria-label="Shanika Shameem S."><span class="hero-line"><span><span class="hero-char" style="--type-delay:0.120s">S</span><span class="hero-char" style="--type-delay:0.195s">h</span><span class="hero-char" style="--type-delay:0.270s">a</span><span class="hero-char" style="--type-delay:0.345s">n</span><span class="hero-char" style="--type-delay:0.420s">i</span><span class="hero-char" style="--type-delay:0.495s">k</span><span class="hero-char" style="--type-delay:0.570s">a</span></span></span><span class="hero-line hero-line-muted"><span><span class="hero-char" style="--type-delay:0.645s">S</span><span class="hero-char" style="--type-delay:0.720s">h</span><span class="hero-char" style="--type-delay:0.795s">a</span><span class="hero-char" style="--type-delay:0.870s">m</span><span class="hero-char" style="--type-delay:0.945s">e</span><span class="hero-char" style="--type-delay:1.020s">e</span><span class="hero-char" style="--type-delay:1.095s">m</span><span class="hero-char" style="--type-delay:1.170s">&nbsp;</span><span class="hero-char" style="--type-delay:1.245s">S</span><span class="hero-char hero-period" style="--type-delay:1.320s">.</span></span></span></h1>
-            <p class="hero-description">A personal archive of software experiments, AI engineering, books, and the small human moments that make everything else matter.</p>
-            <div class="hero-bottomline"><span>THOUGHTS, BUILDS & SMALL MOMENTS</span><span>SCROLL TO EXPLORE THE ARCHIVE <b aria-hidden="true">↓</b></span></div>
+            <p class="hero-description">A classified archive of ideas, experiments, books, and human moments. The world may end. The entries remain.</p>
+            <div class="hero-bottomline"><span>FIELD NOTES · THOUGHTS · TRANSMISSIONS</span><span>ENTER THE ARCHIVE <b aria-hidden="true">↓</b></span></div>
           </div>
-
+          <aside class="hero-aside doom-reactor" aria-label="Animated Doomsday reactor core">
+            <div class="doom-reactor-label"><span>DOOMSDAY PROTOCOL</span><strong>CORE / 001</strong></div>
+            <div class="orbital-mark">
+              <span class="orbital-ring ring-one"></span>
+              <span class="orbital-ring ring-two"></span>
+              <span class="orbital-ring ring-three"></span>
+              <span class="orbital-spark spark-a"></span>
+              <span class="orbital-spark spark-b"></span>
+              <span class="orbital-core"></span>
+              <span class="doom-reactor-crosshair"></span>
+            </div>
+            <div class="hero-index"><span>ARCHIVE INTEGRITY</span><strong>99.9%</strong></div>
+            <p>Every thought preserved. Every memory indexed. The archive survives the end.</p>
+          </aside>
         </div>
 
         <div class="section-heading posts-heading">
@@ -160,7 +177,7 @@
 
   <footer class="site-footer page-shell">
     <span>© <span id="current-year"></span> SHANIKA SHAMEEM S</span>
-    <span>A PERSONAL ARCHIVE, STILL IN PROGRESS.</span>
+    <span>THE ARCHIVE CONTINUES. EVEN AFTER THE END.</span>
     <a href="#posts">BACK TO POSTS ↑</a>
   </footer>
 
@@ -169,7 +186,7 @@
     <div class="reader-scroll" id="reader-scroll">
       <header class="reader-header">
         <a class="brand" href="#posts"><span class="brand-status"></span><span class="brand-name">Shanika Shameem S</span></a>
-        <span class="reader-context">PERSONAL ARCHIVE <i>/</i> READING VIEW</span>
+        <span class="reader-context">DOOMSDAY ARCHIVE <i>/</i> RECORD VIEW</span>
         <button class="icon-button reader-close" id="close-reader" type="button" aria-label="Close reading view"><span></span><span></span></button>
       </header>
       <article class="reader-article">
