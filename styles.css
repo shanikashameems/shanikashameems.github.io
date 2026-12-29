@@ -1089,3 +1089,26 @@ body.loader-finished .view-posts.is-active .hero-title .hero-line-muted>span::af
 @media(max-width:700px){
  #posts-hero #posts-title{font-size:clamp(42px,12vw,76px)!important;margin:27px 0 24px!important}
 }
+
+
+/* No more ambient haze behind the name. The name itself is plain, crisp text. */
+.ambient,.ambient-one,.ambient-two{display:none!important;opacity:0!important;filter:none!important}
+#posts-hero:before,#posts-hero:after{display:none!important;content:none!important;filter:none!important;animation:none!important}
+#posts-hero .hero-copy:before{display:none!important;content:none!important}
+#posts-hero #posts-title{
+ display:block!important;position:relative!important;z-index:999!important;
+ width:100%!important;height:auto!important;overflow:visible!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(52px,8vw,112px)!important;
+ font-weight:800!important;line-height:1.04!important;letter-spacing:-.055em!important;
+ color:#f7faf7!important;-webkit-text-fill-color:#f7faf7!important;
+ background:none!important;text-shadow:none!important;filter:none!important;
+ transform:none!important;opacity:1!important;visibility:visible!important;animation:none!important;
+}
+#posts-hero #posts-title span{
+ display:inline!important;color:#aaff38!important;-webkit-text-fill-color:#aaff38!important;
+ background:none!important;text-shadow:none!important;filter:none!important;
+ transform:none!important;opacity:1!important;visibility:visible!important;animation:none!important;
+}
+#posts-hero #posts-title:before,#posts-hero #posts-title:after,
+#posts-hero #posts-title span:before,#posts-hero #posts-title span:after{display:none!important;content:none!important}
+@media(max-width:700px){#posts-hero #posts-title{font-size:clamp(42px,12vw,76px)!important}}
